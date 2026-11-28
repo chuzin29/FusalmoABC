@@ -4,7 +4,7 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 
 ## Estado
 - 11 jugadoras con estadísticas reales de FESABAL (juego 7), sin fotos todavía: las tarjetas muestran iniciales.
-- Jugadora de la semana: juego 7 (Fusalmo 20 - 29 Capitalinas), Génesis Campos #33, Ef 7.
+- Jugadora de la semana: juego 6 (Fusalmo 20 - 29 Capitalinas, 22 nov), Génesis Campos #33, Ef 7. Falta el juego 7 (vs Salvadoreñas): hace falta su tabla de box score.
 
 ## Pendiente
 - Fotos de las jugadoras (PNG con fondo transparente en `assets/fotos/`, luego `foto:` en `assets/js/jugadoras.js`).

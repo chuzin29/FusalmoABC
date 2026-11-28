@@ -50,5 +50,5 @@ window.JUGADORAS = [
 
 /* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos, luego más minutos. */
 window.SEMANAS = [
-  { juego: 7, mvp: 33, rival: "Capitalinas BC", marcador: "20 - 29", linea: { pts: 3, reb: 8, ast: 0, rec: 1, ef: 7 }, podio: [{ num: 33, ef: 7 }, { num: 15, ef: 0 }, { num: 6, ef: 0 }] }
+  { juego: 6, mvp: 33, rival: "Capitalinas BC", marcador: "20 - 29", linea: { pts: 3, reb: 8, ast: 0, rec: 1, ef: 7 }, podio: [{ num: 33, ef: 7 }, { num: 15, ef: 0 }, { num: 6, ef: 0 }] }
 ];
