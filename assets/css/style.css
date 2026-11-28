@@ -541,3 +541,16 @@ html[data-theme="light"] .cards .card { filter: drop-shadow(0 26px 22px hsl(var(
 html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
 
 .hero h1 .sym { font-size: .8em; }
+
+/* ===== Paleta Fusalmo: azul marino del escudo + naranja y amarillo del logo ===== */
+:root { --background: 210 40% 98%; --surface: 0 0% 100%; --elevated: 212 40% 94%; --foreground: 218 55% 9%; --muted-foreground: 216 16% 36%; --line: 214 30% 84%;
+  --primary: 213 86% 34%; --primary-foreground: 0 0% 100%; --accent: 24 94% 50%; --aura: 205 92% 46%; }
+html[data-theme="dark"] { --background: 219 52% 5%; --surface: 219 40% 10%; --elevated: 219 36% 14%; --foreground: 210 30% 96%; --muted-foreground: 214 18% 68%; --line: 219 30% 20%;
+  --primary: 210 96% 62%; --primary-foreground: 219 60% 6%; --accent: 28 97% 58%; --aura: 205 96% 58%; }
+.gradient-text { background-image: linear-gradient(100deg, hsl(var(--primary)), hsl(var(--accent)), hsl(45 96% 58%), hsl(var(--primary))); }
+.scroll-progress { background: linear-gradient(90deg, #e63b3b, #f58a1f, #fbd21e, #34a853, #14a0dc, #2a5fb8, #8f4aa8); }
+.bgc { background: radial-gradient(90% 60% at 70% 38%, #10264f 0%, #08142c 55%, #040a18 100%); }
+html[data-theme="dark"] .tile, html[data-theme="dark"] .mvp { background: linear-gradient(160deg, hsl(219 40% 11%), hsl(219 45% 8%)); }
+html[data-theme="light"] body { background-color: hsl(210 45% 98%); }
+.bign::after { background-image: linear-gradient(160deg, #ffd24a 0%, #ff9a2e 38%, #f0661a 70%, #b8420c 100%); }
+.mvp-tag { background: linear-gradient(100deg, #f0661a, #ff9a2e) !important; color: #fff !important; }
