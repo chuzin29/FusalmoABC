@@ -3,18 +3,24 @@
 Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausura 2026). Mismo diseño y dinámica que Capitalinas y Salvadoreñas, con colores azul marino.
 
 ## Estado
-- 11 jugadoras con estadísticas reales de FESABAL (juego 7), sin fotos todavía: las tarjetas muestran iniciales.
-- Jugadora de la semana: juego 6 (Fusalmo 20 - 29 Capitalinas, 22 nov), Génesis Campos #33, Ef 7. Falta el juego 7 (vs Salvadoreñas): hace falta su tabla de box score.
+- Página con varios equipos: elegir equipo en el inicio (`?e=16f`, `?e=14m`). Cada equipo tiene su archivo de datos en `assets/js/datos/<id>.js`; `assets/js/equipos.js` elige cuál mostrar.
+- Fusalmo 16F (U16 Femenino): 11 jugadoras, juego 7 de FESABAL. MVP: Génesis Campos #33 (juego 6 vs Capitalinas, Ef 7).
+- Fusalmo 14M (U14 Masculino): 10 jugadores. MVP: Mathías Rivas #21 (último juego vs Santa Tecla IMDELS 14M, 23-55, Ef 2; solo jugaron 5, según el box score). El número de juego (7) es una suposición: confirmar.
+- La sección «MVP de la semana» muestra el MVP más reciente de cada equipo y permite cambiar de equipo.
 
 ## Pendiente
-- Fotos de las jugadoras (PNG con fondo transparente en `assets/fotos/`, luego `foto:` en `assets/js/jugadoras.js`).
-- Roles y posiciones, alturas, TL% (pestaña «Estadísticas de tiros»), Instagram del equipo.
-- Estadísticas automáticas desde FESABAL (ver README de Salvadoreñas: falta la URL de la petición del widget).
+- Fotos de jugadores (PNG transparente en `assets/fotos/`, luego `foto:` en el archivo del equipo).
+- 14M: números de camiseta de Lucas Pineda, Guillermo Pineda, Iván Mejía, Marcos Cruz y Andrés Valladares (están en null).
+- 16F: falta el MVP del juego 7 (vs Salvadoreñas): hace falta su box score.
+- Roles, TL% (pestaña «Estadísticas de tiros»), Instagram.
+- Más equipos: crear `assets/js/datos/<id>.js` (copiar uno) y agregar su `<script>` en `index.html`.
+- Estadísticas automáticas desde FESABAL (ver README de Salvadoreñas).
 
 ## Actualizar después de cada juego
-1. Pasar la tabla «Totales» (captura o página guardada) y actualizar `stats` y `ext` en `assets/js/jugadoras.js`.
-2. Jugadora de la semana: mayor eficiencia (Ef) del juego; desempata más puntos. Agregar la entrada en `window.SEMANAS`.
+1. Pasar la tabla «Totales» (captura o página guardada) y actualizar `stats` y `ext` en el archivo del equipo (`assets/js/datos/`).
+2. Jugadora de la semana: mayor eficiencia (Ef) del juego; desempata más puntos. Agregar la entrada en `semanas` del equipo.
 3. Subir `?v=` en `index.html` de los archivos cambiados y escribir aquí el cambio.
 
 ## Cambios
 - Versión inicial a partir del diseño de Capitalinas (recolorado), con el logo del equipo como ícono.
+- Varios equipos: selector, datos por equipo y MVP por equipo; se agregó Fusalmo 14M.

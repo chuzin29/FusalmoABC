@@ -26,7 +26,7 @@
 
   var pf = document.createElement("div");
   pf.className = "pf"; pf.id = "pf"; pf.hidden = true; pf.setAttribute("role", "dialog"); pf.setAttribute("aria-modal", "true"); pf.setAttribute("aria-label", "Perfil de jugadora");
-  pf.innerHTML = '<div class="pf-bg" aria-hidden="true"></div><header class="pf-top"><button class="pf-btn" id="pfClose" type="button" aria-label="Cerrar perfil">' + svg("back") + '</button><span class="pf-title">Perfil</span><span class="pf-tools"><button class="pf-btn" id="pfPrev" type="button" aria-label="Jugadora anterior">' + svg("back") + '</button><button class="pf-btn" id="pfNext" type="button" aria-label="Jugadora siguiente">' + svg("next") + '</button><button class="pf-btn" id="pfShare" type="button" aria-label="Compartir perfil">' + svg("share") + '</button></span></header><div class="pf-scroll" id="pfScroll"><div class="pf-body" id="pfBody"></div></div><div class="pf-toast" id="pfToast" role="status"></div>';
+  pf.innerHTML = '<div class="pf-bg" aria-hidden="true"></div><header class="pf-top"><button class="pf-btn" id="pfClose" type="button" aria-label="Cerrar perfil">' + svg("back") + '</button><span class="pf-title">Perfil</span><span class="pf-tools"><button class="pf-btn" id="pfPrev" type="button" aria-label="Anterior">' + svg("back") + '</button><button class="pf-btn" id="pfNext" type="button" aria-label="Siguiente">' + svg("next") + '</button><button class="pf-btn" id="pfShare" type="button" aria-label="Compartir perfil">' + svg("share") + '</button></span></header><div class="pf-scroll" id="pfScroll"><div class="pf-body" id="pfBody"></div></div><div class="pf-toast" id="pfToast" role="status"></div>';
   document.body.appendChild(pf);
   var body = $("#pfBody"), cur = -1, viaUI = false;
 
@@ -54,7 +54,7 @@
     var s = j.stats, e = j.ext || {}, f = [["Partidos jugados", s.pj], ["Puntos totales", s.pts]];
     if (e.mpj) f.push(["Minutos por juego", e.mpj]); if (e.tce != null) f.push(["Tiros de campo", fmt(e.tce) + "%"]);
     if (e.ast != null) f.push(["Asistencias", e.ast]); if (e.reb != null) f.push(["Rebotes", e.reb]); if (e.rec != null) f.push(["Recuperaciones", e.rec]); if (e.blq != null) f.push(["Bloqueos", e.blq]);
-    if (e.tri != null) f.push(["Triples anotados", e.tri]); if (e.ef != null) f.push(["Eficiencia", e.ef]); if (e.pm != null) f.push(["+/- con ella en cancha", (e.pm > 0 ? "+" : "") + e.pm]);
+    if (e.tri != null) f.push(["Triples anotados", e.tri]); if (e.ef != null) f.push(["Eficiencia", e.ef]); if (e.pm != null) f.push(["+/- con el equipo en cancha", (e.pm > 0 ? "+" : "") + e.pm]);
     if (e.per != null) f.push(["Pérdidas", e.per]);
     if (j.alt) f.push(["Estatura", j.alt + " cm"]);
     return '<section class="pf-sec pf-facts" style="--k:8">' + f.map(function (x) { return '<div><b>' + esc(x[1] == null ? "—" : x[1]) + "</b><span>" + x[0] + "</span></div>"; }).join("") + "</section>";
@@ -71,7 +71,7 @@
       '<div class="pf-id"><span class="pf-num pf-sec" style="--k:1">' + (j.numero == null ? '' : '#' + j.numero) + '</span><h2 class="pf-name pf-sec" style="--k:2"><em>' + esc(j.nombre) + "</em> " + esc(j.apellido) + '</h2><p class="pf-sub pf-sec" style="--k:3">' + esc(EQ.nombre || "") + " · " + esc(EQ.categoria || "") + " · " + esc(EQ.temporada || "") + (j.rol ? " · " + esc(j.rol) : "") + '</p><p class="pf-quote pf-sec" style="--k:4">“' + esc(j.frase || "") + '”</p><div class="pf-chips pf-sec" style="--k:5">' + chips(j) + "</div></div></section>" +
       '<section class="pf-rings">' + M.slice(0, 4).map(function (m, i) { return ring(m, j, 5 + i); }).join("") + "</section>" +
       '<section class="pf-two"><div class="pf-sec pf-card-s" style="--k:6"><h3>Contra el promedio del equipo</h3>' + radar(j) + '<p class="pf-note"><span class="dot c"></span>' + esc(j.nombre) + ' <span class="dot t"></span>Promedio del equipo</p></div>' +
-      '<div class="pf-sec pf-card-s" style="--k:7"><h3>Su lugar en el equipo</h3><ul class="pf-list">' + rows(j) + '</ul><p class="pf-note">Comparado con las ' + J.length + " jugadoras de la página.</p></div></section>" +
+      '<div class="pf-sec pf-card-s" style="--k:7"><h3>Su lugar en el equipo</h3><ul class="pf-list">' + rows(j) + '</ul><p class="pf-note">Comparado con las ' + J.length + " personas del equipo.</p></div></section>" +
       facts(j);
     var c = $(".pf-card", body); kit.mount(c, j, cur); c.addEventListener("click", function () { c.classList.add("flipping"); c.classList.toggle("flip"); clearTimeout(c._ft); c._ft = setTimeout(function () { c.classList.remove("flipping"); }, 900); });
     $("#pfScroll").scrollTop = 0;

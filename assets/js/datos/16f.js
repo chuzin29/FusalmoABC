@@ -1,18 +1,9 @@
-/* Datos de las jugadoras. Edita SOLO este archivo.
-   Datos de FESABAL, LDU16F Clausura 2026 (PPJ puntos, RPJ rebotes, APJ asistencias, ROB robadas por juego).
-   - Deja una estadística en null si aún no la tienes: se mostrará "—".
-   - foto: PNG con fondo transparente en assets/fotos/ (ej. "assets/fotos/maria.png"); si no hay, la tarjeta muestra sus iniciales.
-   - accion + modo:"foto": foto de acción completa (JPG vertical, máx. 720 px de ancho). rol: texto bajo el número (ej. "Capitana").
-   - Usa fotos con permiso de la jugadora y de sus padres o tutoras. */
-window.EQUIPO = {
-  nombre: "Fusalmo BC",
-  lema: "U16 Femenino",
-  categoria: "U16 Femenino · Liga de Desarrollo FESABAL",
-  instagram: "",
-  temporada: "Clausura 2026"
-};
-
-window.JUGADORAS = [
+/* Datos de FESABAL, LDU16F Clausura 2026 (PPJ puntos, RPJ rebotes, APJ asistencias, ROB robadas por juego). Edita SOLO este archivo para este equipo.
+   - null = sin dato (se muestra «—»). foto: PNG con fondo transparente en assets/fotos/. rol: texto bajo el número.
+   - SEMANAS: MVP de cada juego (mayor eficiencia Ef del juego; desempata más puntos, luego más minutos). */
+(window.EQUIPOS = window.EQUIPOS || []).push({
+  id: "16f", nombre: "Fusalmo 16F", corta: "U16 Femenino", genero: "f", categoria: "U16 Femenino · Liga de Desarrollo FESABAL", temporada: "Clausura 2026",
+  jugadoras: [
   { nombre: "Greidys", apellido: "Canales", numero: 2, posicion: "Jugadora", ext: { mpj: "25:16", ast: 2, reb: 7, rec: 13, blq: 0, tri: 8, ef: -2, pm: -32, per: 3 },
     frase: "8 triples en el Clausura: su puntería llega de lejos.",
     stats: { pj: 7, pts: 37, ppp: 5.29, rpp: 1, app: 0.29, rop: 1.86, tl: null } },
@@ -46,9 +37,8 @@ window.JUGADORAS = [
   { nombre: "María", apellido: "Velis", numero: 11, posicion: "Jugadora", ext: { mpj: "17:03", ast: 1, reb: 5, rec: 2, blq: 0, tri: 1, ef: 0, pm: 1, per: 1 },
     frase: "Sumando minutos y experiencia en cada juego.",
     stats: { pj: 4, pts: 8, ppp: 2, rpp: 1.25, app: 0.25, rop: 0.5, tl: null } }
-];
-
-/* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos, luego más minutos. */
-window.SEMANAS = [
+],
+  semanas: [
   { juego: 6, mvp: 33, rival: "Capitalinas BC", marcador: "20 - 29", linea: { pts: 3, reb: 8, ast: 0, rec: 1, ef: 7 }, podio: [{ num: 33, ef: 7 }, { num: 15, ef: 0 }, { num: 6, ef: 0 }] }
-];
+]
+});
