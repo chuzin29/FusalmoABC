@@ -50,3 +50,4 @@ Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el c
 Los derechos están descritos en `LICENSE`.
 - Compartir en historias: botón en el perfil de cada jugador/a que crea una imagen 1080×1920 de su tarjeta (`assets/js/historia.js`) y abre el menú de compartir del celular. Instagram no deja agregar el enlace desde una web: queda copiado y se pega con el sticker «Enlace».
 - Panel de admin en `/admin` con inicio de sesión de Google; guarda en GitHub (ver sección «Panel de admin»). Faltan configurar las variables en Vercel.
+- Botón «Donaciones» en el inicio (`assets/js/apoyo.js`): enlace de pago de Niu y pasos para registrarse con el código de referido.
