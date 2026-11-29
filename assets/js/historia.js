@@ -14,7 +14,7 @@
   async function dibujar(j) {
     try { await Promise.all([document.fonts.load("100px 'Great Vibes'"), document.fonts.load("italic 900 100px 'Barlow Condensed'"), document.fonts.load("italic 800 100px 'Barlow Condensed'"), document.fonts.load("700 100px 'Instrument Sans'")]); await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
-    var bg = await img("assets/tarjeta/fondo.webp"), logo = await img("assets/tarjeta/logo.png"), ph = await img(j.accion || j.foto);
+    var bg = await img("assets/tarjeta/fondo.svg"), logo = await img("assets/tarjeta/logo.png"), ph = await img(j.accion || j.foto);
     if (!bg) throw new Error("sin fondo");
     var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#102146"); g.addColorStop(.5, "#030D23"); g.addColorStop(1, "#081532"); c.fillStyle = g; c.fillRect(0, 0, W, H);
     var X = 70, Y = 190, CW = 940, k = CW / 100;
@@ -28,36 +28,34 @@
       c.fillStyle = color; c.fillText(t, 0, 0); c.restore();
     }
     var D9 = "italic 900 # " + DISP, D8 = "italic 800 # " + DISP, U7 = "700 # " + UI;
-    c.globalAlpha = .28; txt(j.nombre.charAt(0), 33, 43, 62, "# " + SCRIPT, "#5D6883"); c.globalAlpha = 1;
+    c.globalAlpha = .2; txt(j.nombre.charAt(0), 30, 51, 62, "# " + SCRIPT, "#5D6883"); c.globalAlpha = 1;
     if (ph) {
-      c.save(); rr(c, 16, 11.5, 69, 103, 3.6); c.clip();
-      if (j.modo === "foto") { var s = Math.max(69 / ph.width, 103 / ph.height); c.drawImage(ph, 16 + (69 - ph.width * s) / 2, 11.5, ph.width * s, ph.height * s); }
-      else { var s2 = Math.min(69 / ph.width, 82 / ph.height); c.drawImage(ph, 16, 114.5 - ph.height * s2, ph.width * s2, ph.height * s2); }
-      c.fillStyle = grad(83, 114, [[0, "rgba(3,13,35,0)"], [.65, "rgba(3,13,35,.85)"], [1, "#030D23"]]); c.fillRect(16, 83, 69, 32); c.restore();
+      /* La foto se desvanece hacia abajo en un lienzo aparte, para no dejar bordes sobre el fondo. */
+      var o = document.createElement("canvas"); o.width = 920; o.height = 1140; var q = o.getContext("2d"); q.scale(10, 10);
+      var full = j.modo === "foto", s = full ? Math.max(92 / ph.width, 114 / ph.height) : Math.min(92 / ph.width, 93 / ph.height), pw = ph.width * s, hh = ph.height * s;
+      q.drawImage(ph, full ? (92 - pw) / 2 : 0, full ? 0 : 114 - hh, pw, hh);
+      q.globalCompositeOperation = "destination-in"; q.fillStyle = grad(80, 114, [[0, "rgba(0,0,0,1)"], [1, "rgba(0,0,0,0)"]]); q.fillRect(0, 0, 92, 114);
+      c.drawImage(o, 4, 5, 92, 114);
     }
-    if (logo) c.drawImage(logo, 19, 14.5, 13, 13);
-    txt("FUSALMO", 81.5, 21, 5.6, D9, "#E8EDF7", "right", 40, .12);
+    if (logo) c.drawImage(logo, 9, 10, 14, 14);
+    txt("FUSALMO", 91, 17.2, 5.2, D9, "#E8EDF7", "right", 44, .18);
     c.save(); c.shadowColor = "rgba(3,13,35,.95)"; c.shadowBlur = 20;
-    txt(j.nombre, 82, 57, 12, "# " + SCRIPT, "#D1D8E7", "right", 42);
-    txt(j.apellido.toUpperCase(), 82, 68, 11.5, D9, "#E8EDF7", "right", 42);
+    txt(j.nombre, 91, 72, 12.5, "# " + SCRIPT, "#D1D8E7", "right", 48);
+    txt(j.apellido.toUpperCase(), 91, 83.5, 12.5, D9, "#E8EDF7", "right", 48);
+    c.restore();
     if (j.numero != null) {
       var n = "#" + j.numero;
-      [[1.2, "#030D23"], [.8, "#102146"], [.4, "#37496E"]].forEach(function (d) { txt(n, 81 + d[0], 86 + d[0], 24, D9, d[1], "right"); });
-      c.save(); c.translate(81, 86); c.scale(.1, .1); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "italic 900 240px " + DISP;
-      c.fillStyle = grad(-100, 100, [[0, "#E8EDF7"], [.48, "#D1D8E7"], [.62, "#5D6883"], [1, "#E8EDF7"]]); c.fillText(n, 0, 0); c.restore();
+      [[1.2, "#030D23"], [.8, "#102146"], [.4, "#37496E"]].forEach(function (d) { txt(n, 90 + d[0], 101.5 + d[0], 25, D9, d[1], "right"); });
+      c.save(); c.translate(90, 101.5); c.scale(.1, .1); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "italic 900 250px " + DISP;
+      c.fillStyle = grad(-105, 105, [[0, "#E8EDF7"], [.48, "#D1D8E7"], [.62, "#5D6883"], [1, "#E8EDF7"]]); c.fillText(n, 0, 0); c.restore();
     }
-    c.restore();
-    c.fillStyle = "#1842A3"; c.fillRect(39, 100.5, 23, .5);
-    txt("FUSALMO BASKETBALL CLUB", 50.5, 105, 4.3, D8, "#E8EDF7", "center", 63, .06);
-    txt(((j.cat || EQ.corta || "") + (j.rol ? " · " + j.rol : "")).toUpperCase(), 50.5, 110.2, 2.8, U7, "#D1D8E7", "center", 62, .18);
     var f = window.CAP.franja(j);
-    c.fillStyle = "#E8EDF7"; c.fillRect(6.5, 117.6, 87.2, 9.4); c.fillStyle = "#1842A3"; c.fillRect(6.5, 117.6, 1.6, 9.4);
-    txt(f.a, 50.5, 120.9, 4.3, D9, "#081532", "center", 70, .04);
-    txt(f.b, 50.5, 124.8, 2.4, U7, "#37496E", "center", 76);
-    if (f.mvp) { c.fillStyle = "#1842A3"; c.beginPath(); [[11, 120], [13.2, 121.8], [15, 119.2], [16.8, 121.8], [19, 120], [18.2, 124.8], [11.8, 124.8]].forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](p[0], p[1]); }); c.fill(); }
-    txt((j.nombre + " " + j.apellido).toUpperCase(), 50.2, 132.2, 8.4, D9, "#E8EDF7", "center", 82);
-    rr(c, 31, 137, 38.4, 5, 2.5); c.fillStyle = "#081532"; c.fill(); c.lineWidth = .3; c.strokeStyle = "#D1D8E7"; c.stroke();
-    txt("chuzin29.github.io", 50.2, 139.6, 2.5, U7, "#E8EDF7", "center", 34, .04);
+    c.fillStyle = "#37496E"; c.fillRect(9, 118.5, 82, .25); c.fillRect(9, 129.25, 82, .25);
+    txt(f.a, 50, 122.2, 4.1, D9, "#E8EDF7", "center", 66, .08);
+    txt(f.b, 50, 126.4, 2.4, "500 # " + UI, "#D1D8E7", "center", 72);
+    if (f.mvp) { c.fillStyle = "#D1D8E7"; c.beginPath(); [[10, 122], [11.8, 123.5], [13.3, 121.4], [14.8, 123.5], [16.5, 122], [15.8, 126], [10.7, 126]].forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](p[0], p[1]); }); c.fill(); }
+    txt("FUSALMO BASKETBALL CLUB", 50, 135.4, 4.1, D8, "#E8EDF7", "center", 80, .08);
+    txt(((j.cat || EQ.corta || "") + (j.rol ? " · " + j.rol : "")).toUpperCase(), 50, 140, 2.5, U7, "#D1D8E7", "center", 78, .22);
     c.restore();
     txt2("Mira mi tarjeta", Y + 150 * k + 90, "800 66px " + UI, "#E8EDF7");
     txt2((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), Y + 150 * k + 160, "500 34px " + UI, "#D1D8E7");

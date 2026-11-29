@@ -1,41 +1,38 @@
-/* Tarjeta coleccionable FUSALMO. Lienzo de 100 × 150cqw, medido sobre la imagen de referencia (1024 × 1536).
+/* Tarjeta coleccionable FUSALMO. Lienzo de 100 × 150cqw, un solo marco y fondo suave.
    Paleta: #081532 #030D23 #102146 #1842A3 #37496E #5D6883 #D1D8E7 #E8EDF7 */
 .card { aspect-ratio: 2 / 3; }
 .card .face { border-radius: 3cqw; }
-.card .face.fz { overflow: hidden; transform-style: flat; background: #081532 url(../tarjeta/fondo.webp) center / 100% 100% no-repeat; color: #E8EDF7; }
+.card .face.fz { overflow: hidden; transform-style: flat; background: #081532 url(../tarjeta/fondo.svg) center / 100% 100% no-repeat; color: #E8EDF7; }
 .lite .card .face { box-shadow: none; }
 .fz > :not(.foil) { position: absolute; line-height: 1; white-space: nowrap; }
 .fz-ini, .fz-fn { font-family: "Great Vibes", "Snell Roundhand", "Brush Script MT", cursive; font-weight: 400; }
-.fz-ini { left: 16cqw; width: 34cqw; top: 12cqw; height: 62cqw; display: grid; place-items: center; font-size: 62cqw; color: #5D6883; opacity: .28; }
-.fz-num, .fz-brand, .fz-ln, .fz-club b, .fz-band b, .fz-full { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-style: italic; font-weight: 900; }
-.fz-num { position: relative; display: block; margin: 1cqw 1cqw 0 0; font-size: 24cqw; line-height: 1; color: transparent; isolation: isolate;
+.fz-ini { left: 8cqw; width: 44cqw; top: 20cqw; height: 62cqw; display: grid; place-items: center; font-size: 62cqw; color: #5D6883; opacity: .2; }
+.fz-num, .fz-brand, .fz-ln, .fz-club b, .fz-band b { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-style: italic; font-weight: 900; }
+.fz-num { position: relative; display: block; margin: 1cqw 1cqw 0 0; font-size: 25cqw; line-height: 1; color: transparent; isolation: isolate;
   text-shadow: .4cqw .4cqw 0 #37496E, .8cqw .8cqw 0 #102146, 1.2cqw 1.2cqw 0 #030D23, 1.6cqw 2cqw 2cqw rgba(3,13,35,.8); }
 .fz-num::after { content: attr(data-t); position: absolute; inset: 0; text-shadow: none;
   background: linear-gradient(180deg, #E8EDF7 28%, #D1D8E7 48%, #5D6883 62%, #E8EDF7 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.fz-win { left: 16cqw; top: 11.5cqw; width: 69cqw; height: 103cqw; border-radius: 3.6cqw; overflow: hidden; }
-.fz-win::after { content: ""; position: absolute; inset: 70% 0 0; background: linear-gradient(180deg, transparent, rgba(3,13,35,.85) 65%, #030D23); }
-.fz-ph { position: absolute; left: 0; bottom: 0; width: 100%; height: 80%; object-fit: contain; object-position: left bottom; }
+.fz-win { left: 4cqw; top: 5cqw; width: 92cqw; height: 114cqw; overflow: hidden; }
+.fz-ph { position: absolute; left: 0; bottom: 0; width: 100%; height: 82%; object-fit: contain; object-position: left bottom; }
+.fz-ph { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 30%); mask-image: linear-gradient(0deg, transparent 0, #000 30%); }
 .fz-ph.full { height: 100%; object-fit: cover; object-position: center top; }
-.fz-logo { left: 19cqw; top: 14.5cqw; width: 13cqw; height: 13cqw; filter: drop-shadow(0 .8cqw 1.4cqw rgba(3,13,35,.7)); }
-.fz-brand { right: 18.5cqw; top: 18.2cqw; font-size: 5.6cqw; letter-spacing: .12em; text-shadow: 0 .5cqw 1cqw #030D23; }
-/* Misma posición que la tarjeta anterior: nombre, apellido y número apilados a la derecha. */
-.fz-name { right: 17cqw; bottom: 51cqw; width: 42cqw; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.fz-fn { display: block; font-size: 12cqw; line-height: 13cqw; color: #D1D8E7; text-shadow: 0 .6cqw 1.4cqw #030D23; position: relative; z-index: 1; }
-.fz-ln { display: block; margin-top: -1.2cqw; line-height: 11.5cqw; padding-right: .5cqw; text-shadow: .5cqw .5cqw 0 #1842A3, 0 1cqw 2cqw #030D23; }
-.fz-club { left: 18cqw; width: 65cqw; top: 100.5cqw; text-align: center; display: grid; justify-items: center; gap: 1.7cqw; }
-.fz-club::before { content: ""; width: 23cqw; height: .5cqw; background: #1842A3; }
-.fz-club b { font-size: 4cqw; letter-spacing: .03em; }
-.fz-club span { font-size: 2.8cqw; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #D1D8E7; }
-.fz-band { left: 6.5cqw; width: 87.2cqw; top: 117.6cqw; height: 9.4cqw; box-sizing: border-box; display: grid; place-items: center; background: #E8EDF7; border-left: 1.6cqw solid #1842A3; color: #081532; text-align: center; box-shadow: 0 1cqw 2cqw rgba(3,13,35,.5); }
-.fz-band svg { position: absolute; left: 3cqw; top: 2cqw; width: 8cqw; height: 5.4cqw; color: #1842A3; }
-.fz-band div { display: grid; gap: .5cqw; }
-.fz-band b { font-size: 4.3cqw; letter-spacing: .04em; }
-.fz-band span { font-size: 2.4cqw; font-weight: 700; color: #37496E; }
-.fz-full { left: 8cqw; width: 84.4cqw; top: 128cqw; height: 8.4cqw; line-height: 8.4cqw !important; text-align: center; text-shadow: .4cqw .4cqw 0 #1842A3, 0 .8cqw 1.6cqw #030D23; }
-.fz-url { left: 31cqw; width: 38.4cqw; top: 137cqw; height: 5cqw; box-sizing: border-box; display: grid; place-items: center; border: .3cqw solid #D1D8E7; border-radius: 999px; background: #081532; font-size: 2.5cqw; font-weight: 700; letter-spacing: .04em; }
+.fz-logo { left: 9cqw; top: 10cqw; width: 14cqw; height: 14cqw; }
+.fz-brand { right: 9cqw; top: 14.5cqw; font-size: 5.2cqw; letter-spacing: .18em; }
+/* Nombre, apellido y número apilados a la derecha; la izquierda queda libre para la foto. */
+.fz-name { right: 9cqw; bottom: 35cqw; width: 48cqw; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.fz-fn { display: block; font-size: 12.5cqw; line-height: 13.5cqw; color: #D1D8E7; text-shadow: 0 .5cqw 1.2cqw #030D23; position: relative; z-index: 1; }
+.fz-ln { display: block; margin-top: -1.2cqw; line-height: 12cqw; padding-right: .5cqw; text-shadow: 0 .6cqw 1.4cqw #030D23; }
+.fz-band { left: 9cqw; width: 82cqw; top: 118.5cqw; height: 11cqw; box-sizing: border-box; display: grid; place-items: center; border-block: .25cqw solid #37496E; text-align: center; }
+.fz-band svg { position: absolute; left: 1cqw; top: 3.2cqw; width: 6.5cqw; height: 4.4cqw; color: #D1D8E7; }
+.fz-band div { display: grid; gap: .8cqw; }
+.fz-band b { font-size: 4.1cqw; letter-spacing: .08em; }
+.fz-band span { font-size: 2.4cqw; font-weight: 500; color: #D1D8E7; }
+.fz-club { left: 9cqw; width: 82cqw; top: 133cqw; text-align: center; display: grid; justify-items: center; gap: 1.6cqw; }
+.fz-club b { font-size: 4.1cqw; letter-spacing: .08em; }
+.fz-club span { font-size: 2.5cqw; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #D1D8E7; }
 
 /* Reverso con la misma paleta */
-.card .face.back .bgc { background: linear-gradient(rgba(3,13,35,.78), rgba(8,21,50,.84)), url(../tarjeta/fondo.webp) center / 100% 100%; }
+.card .face.back .bgc { background: linear-gradient(rgba(3,13,35,.78), rgba(8,21,50,.84)), url(../tarjeta/fondo.svg) center / 100% 100%; }
 .card .bk .fn { color: #D1D8E7; }
 .card .bk .ln { color: #E8EDF7; }
 .card .bk .ln::after { content: none; }
