@@ -542,18 +542,19 @@ html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
 
 .hero h1 .sym { font-size: .8em; }
 
-/* ===== Paleta Fusalmo: azul marino del escudo + naranja y amarillo del logo ===== */
-:root { --background: 210 40% 98%; --surface: 0 0% 100%; --elevated: 212 40% 94%; --foreground: 218 55% 9%; --muted-foreground: 216 16% 36%; --line: 214 30% 84%;
-  --primary: 213 86% 34%; --primary-foreground: 0 0% 100%; --accent: 24 94% 50%; --aura: 205 92% 46%; }
-html[data-theme="dark"] { --background: 219 52% 5%; --surface: 219 40% 10%; --elevated: 219 36% 14%; --foreground: 210 30% 96%; --muted-foreground: 214 18% 68%; --line: 219 30% 20%;
-  --primary: 210 96% 62%; --primary-foreground: 219 60% 6%; --accent: 28 97% 58%; --aura: 205 96% 58%; }
-.gradient-text { background-image: linear-gradient(100deg, hsl(var(--primary)), hsl(var(--accent)), hsl(45 96% 58%), hsl(var(--primary))); }
-.scroll-progress { background: linear-gradient(90deg, #e63b3b, #f58a1f, #fbd21e, #34a853, #14a0dc, #2a5fb8, #8f4aa8); }
-.bgc { background: radial-gradient(90% 60% at 70% 38%, #10264f 0%, #08142c 55%, #040a18 100%); }
-html[data-theme="dark"] .tile, html[data-theme="dark"] .mvp { background: linear-gradient(160deg, hsl(219 40% 11%), hsl(219 45% 8%)); }
-html[data-theme="light"] body { background-color: hsl(210 45% 98%); }
-.bign::after { background-image: linear-gradient(160deg, #ffd24a 0%, #ff9a2e 38%, #f0661a 70%, #b8420c 100%); }
-.mvp-tag { background: linear-gradient(100deg, #f0661a, #ff9a2e) !important; color: #fff !important; }
+/* ===== Paleta Fusalmo: azul marino del uniforme + platinado ===== */
+:root { --background: 224 30% 97%; --surface: 0 0% 100%; --elevated: 224 28% 93%; --foreground: 228 55% 8%; --muted-foreground: 224 14% 36%; --line: 224 24% 84%;
+  --primary: 228 62% 26%; --primary-foreground: 0 0% 100%; --accent: 222 14% 40%; --aura: 228 60% 40%; --on-accent: #fff; }
+html[data-theme="dark"] { --background: 228 46% 5%; --surface: 228 40% 10%; --elevated: 228 36% 15%; --foreground: 220 25% 96%; --muted-foreground: 224 16% 69%; --line: 228 28% 22%;
+  --primary: 226 62% 66%; --primary-foreground: 228 60% 7%; --accent: 220 22% 84%; --aura: 226 70% 58%; --on-accent: #0d1330; }
+.gradient-text { background-image: linear-gradient(100deg, hsl(var(--primary)), hsl(var(--accent)), #ffffff, hsl(var(--primary))); }
+.scroll-progress { background: linear-gradient(90deg, #1a2257, #3a4aa8, #c9cfdd, #ffffff); }
+.bgc { background: radial-gradient(90% 60% at 70% 38%, #262f6b 0%, #131a45 55%, #080c24 100%); }
+html[data-theme="dark"] .tile, html[data-theme="dark"] .mvp { background: linear-gradient(160deg, hsl(228 40% 12%), hsl(228 46% 8%)); }
+html[data-theme="light"] body { background-color: hsl(224 32% 98%); }
+.bign::after { background-image: linear-gradient(160deg, #ffffff 0%, #e6e9f1 30%, #aab2c6 62%, #6b7592 100%); }
+.mvp-tag { background: linear-gradient(100deg, #e8ebf3, #aab2c6) !important; color: #0d1330 !important; }
+.mvp-teams a.on, .hg-row button { color: var(--on-accent, #fff); }
 
 /* ===== Varios equipos ===== */
 .eq-pick { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.3rem 0 .4rem; }
@@ -569,3 +570,4 @@ html[data-theme="light"] body { background-color: hsl(210 45% 98%); }
 .mvp-sum span { font-size: .78rem; color: hsl(var(--accent)); font-weight: 700; } .mvp-sum b { font-size: 1.05rem; } .mvp-sum i { font-style: normal; font-size: .8rem; color: hsl(var(--muted-foreground)); }
 .eq-tile { text-align: left; }
 .copyright { max-width: 62ch; margin: .9rem auto 0; padding: 0 1rem; text-align: center; font-size: .72rem; line-height: 1.5; color: hsl(var(--muted-foreground)); opacity: .8; }
+.mvp-teams a.on { color: var(--on-accent, #fff); }
