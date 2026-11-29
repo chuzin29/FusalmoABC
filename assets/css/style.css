@@ -164,7 +164,6 @@ html[data-theme="dark"] .stretch { --sb-low: rgba(0,0,0,.3); --sb-thread: hsl(21
   background-image: linear-gradient(180deg, #ffffff 0%, #dddee8 42%, #8c989e 52%, #eeeef5 100%); background-size: 100% 100%; }
 .ln { font-size: 15cqw; }
 .bign { font-size: 31cqw; font-weight: 900; margin: 1.6cqw 3cqw 0 0; -webkit-text-stroke: .7cqw #e9ecf8; }
-.bign::after { background-image: linear-gradient(160deg, #82a1ff 0%, #254acc 38%, #0f257e 70%, #0a1858 100%); }
 .role { position: absolute; right: 5cqw; bottom: 17cqw; width: 54cqw; display: flex; flex-direction: column; align-items: center; gap: .6cqw; transform: translate3d(calc(var(--px, 0) * 3cqw), calc(var(--py, 0) * 2cqw), 0); }
 .role > i { display: block; width: 100%; height: .35cqw; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); }
 .role b { font-size: 3.9cqw; font-weight: 500; letter-spacing: .6em; text-transform: uppercase; color: #fff; padding-left: .6em; }
@@ -552,7 +551,6 @@ html[data-theme="dark"] { --background: 228 46% 5%; --surface: 228 40% 10%; --el
 .bgc { background: radial-gradient(90% 60% at 70% 38%, #262f6b 0%, #131a45 55%, #080c24 100%); }
 html[data-theme="dark"] .tile, html[data-theme="dark"] .mvp { background: linear-gradient(160deg, hsl(228 40% 12%), hsl(228 46% 8%)); }
 html[data-theme="light"] body { background-color: hsl(224 32% 98%); }
-.bign::after { background-image: linear-gradient(160deg, #ffffff 0%, #e6e9f1 30%, #aab2c6 62%, #6b7592 100%); }
 .mvp-tag { background: linear-gradient(100deg, #e8ebf3, #aab2c6) !important; color: #0d1330 !important; }
 .mvp-teams a.on, .hg-row button { color: var(--on-accent, #fff); }
 

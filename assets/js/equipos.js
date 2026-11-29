@@ -3,7 +3,7 @@
   var T = window.EQUIPOS || [], q = new URLSearchParams(location.search).get("e");
   var cur = T.filter(function (t) { return t.id === q; })[0] || T[0];
   T.forEach(function (t) { t.jugadoras.forEach(function (j) { j.cat = t.corta; }); });
-  window.EQUIPO = { nombre: "Fusalmo BC", lema: cur.corta, categoria: cur.categoria, corta: cur.corta, temporada: cur.temporada, genero: cur.genero, id: cur.id, instagram: "" };
+  window.EQUIPO = { nombre: "Fusalmo BC", lema: cur.corta, categoria: cur.categoria, corta: cur.corta, temporada: cur.temporada, genero: cur.genero, id: cur.id, instagram: "", platino: true };
   window.JUGADORAS = cur.jugadoras; window.SEMANAS = cur.semanas || []; window.TODOS = T;
   var w = cur.genero === "f" ? "jugadoras" : "jugadores";
   var set = function (sel, v) { [].forEach.call(document.querySelectorAll(sel), function (e) { e.textContent = v; }); };
