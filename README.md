@@ -24,3 +24,6 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 ## Cambios
 - Versión inicial a partir del diseño de Capitalinas (recolorado), con el logo del equipo como ícono.
 - Varios equipos: selector, datos por equipo y MVP por equipo; se agregó Fusalmo 14M.
+
+## Derechos de autor
+© 2026 chuzin29. Todos los derechos reservados (ver `LICENSE`). Aparece en el pie de la página y en las etiquetas meta. No quitarlo ni cambiarlo.
