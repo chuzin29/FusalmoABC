@@ -54,7 +54,7 @@
     var nm = j.nombre + " " + j.apellido, src = j.accion || j.foto;
     var ph = src ? '<div class="fz-win"><img class="fz-ph' + (j.modo === "foto" ? " full" : "") + '"' + (j.enc ? ' style="object-position:' + esc(j.enc) + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false"></div>' : "";
     var ap = esc(j.apellido.toUpperCase()), full = nm.toUpperCase();
-    var fs = Math.min(15, 54 / (j.apellido.length * 0.6)).toFixed(2);
+    var fs = Math.min(11.5, 42 / (j.apellido.length * 0.6)).toFixed(2);
     var ffs = Math.min(8.4, 80 / (full.length * 0.6)).toFixed(2);
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
     var num = j.numero == null ? "" : '<span class="fz-num" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
