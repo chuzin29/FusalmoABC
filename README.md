@@ -19,6 +19,24 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 - Más equipos: crear `assets/js/datos/<id>.js` (copiar uno) y agregar su `<script>` en `index.html`.
 - Estadísticas automáticas desde FESABAL (ver README de Salvadoreñas).
 
+## Panel de admin (`/admin`)
+Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el código. Solo entra la cuenta de Google del administrador (`ADMIN_EMAIL`). Al guardar, una función de Vercel (`api/`) sube el cambio al repo de GitHub y Vercel republica en menos de un minuto. No usa base de datos: los datos siguen en `assets/js/datos/<equipo>.js` (JSON dentro de un `.js`), con historial en GitHub.
+
+**Configuración (una sola vez):**
+1. **Google:** Google Cloud Console → APIs y servicios → Pantalla de consentimiento (externa; agregar el correo del admin como usuario de prueba) → Credenciales → Crear ID de cliente OAuth → «Aplicación web». En «Orígenes de JavaScript autorizados» poner la dirección de la página (ej. `https://fusalmoabc.vercel.app`). Copiar el ID de cliente.
+2. **GitHub:** Settings → Developer settings → Personal access tokens → Fine-grained. Solo este repositorio; permiso **Contents: Read and write**. Copiar el token (vence: renovarlo antes).
+3. **Vercel:** Project → Settings → Environment Variables:
+   - `GOOGLE_CLIENT_ID` = el ID de cliente
+   - `ADMIN_EMAIL` = correo permitido (brandonespinoza562@gmail.com)
+   - `GITHUB_TOKEN` = el token
+   - `GITHUB_REPO` = `chuzin29/FusalmoABC`
+   Luego **Redeploy**.
+4. Entrar a `/admin` con Google.
+
+**Seguridad:** cada petición revisa el token de Google (audiencia, correo verificado y que sea exactamente `ADMIN_EMAIL`); el servidor valida y limpia todos los datos antes de escribir, solo toca `assets/js/datos/<id>.js` y `assets/fotos/`, y las fotos se limitan a PNG/JPG de 900 KB. El token de GitHub nunca llega al navegador.
+
+**Notas:** los números de camiseta no se pueden repetir; el MVP debe ser un número existente. Para agregar un equipo nuevo hay que crear su archivo en `assets/js/datos/` (copiar uno) y su `<script>` en `index.html`.
+
 ## Actualizar después de cada juego
 1. Pasar la tabla «Totales» (captura o página guardada) y actualizar `stats` y `ext` en el archivo del equipo (`assets/js/datos/`).
 2. Jugadora de la semana: mayor eficiencia (Ef) del juego; desempata más puntos. Agregar la entrada en `semanas` del equipo.
@@ -31,3 +49,4 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 ## Derechos de autor
 Los derechos están descritos en `LICENSE`.
 - Compartir en historias: botón en el perfil de cada jugador/a que crea una imagen 1080×1920 de su tarjeta (`assets/js/historia.js`) y abre el menú de compartir del celular. Instagram no deja agregar el enlace desde una web: queda copiado y se pega con el sticker «Enlace».
+- Panel de admin en `/admin` con inicio de sesión de Google; guarda en GitHub (ver sección «Panel de admin»). Faltan configurar las variables en Vercel.
