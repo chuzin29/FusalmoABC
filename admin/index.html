@@ -54,7 +54,7 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
 <script>
 (function () {
   "use strict";
-  var $ = function (s) { return document.querySelector(s); }, TOKEN = "", D = null, EQ = "", dirty = false, abierto = {};
+  var $ = function (s) { return document.querySelector(s); }, TOKEN = "", D = null, CAMPOS = [], EQ = "", dirty = false, abierto = {};
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   function msg(t, k) { var m = $("#msg"); m.textContent = t; m.className = k || ""; m.style.display = "block"; clearTimeout(msg.t); msg.t = setTimeout(function () { m.style.display = "none"; }, 4200); }
   function post(url, body) {
@@ -88,7 +88,7 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
   }
   function cargar(id) {
     if (dirty && !confirm("Tienes cambios sin guardar. ¿Descartarlos?")) { $("#eq").value = EQ; return; }
-    post("../api/leer", { equipo: id }).then(function (r) { EQ = id; D = r.datos; dirty = false; abierto = {}; pintar(); estado(); }).catch(fallo);
+    post("../api/leer", { equipo: id }).then(function (r) { EQ = id; D = r.datos; CAMPOS = r.campos || []; dirty = false; abierto = {}; pintar(); estado(); }).catch(fallo);
   }
   $("#eq").addEventListener("change", function () { cargar(this.value); });
 
@@ -116,11 +116,10 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
       '<div class="mut">Podio (mayor eficiencia del juego; desempata más puntos)</div>' + pod3 + '<button class="del" type="button" data-delw="' + i + '">Eliminar MVP</button></div></details>';
   }
   function pintar() {
-    $("#ed").innerHTML = '<h2>Equipo</h2><div class="card"><div class="grid">' + F("nombre", "Nombre", D.nombre) + F("corta", "Categoría corta", D.corta) + F("temporada", "Temporada", D.temporada) + '<label>Género<select data-p="genero"><option value="f"' + (D.genero === "f" ? " selected" : "") + '>Femenino</option><option value="m"' + (D.genero === "m" ? " selected" : "") + ">Masculino</option></select></label></div>" +
-      '<div style="margin-top:10px">' + F("categoria", "Texto largo", D.categoria) + "</div></div>" +
+    $("#ed").innerHTML = '<h2>Equipo</h2><div class="card"><div class="grid">' + CAMPOS.map(function (c) { return F(c[0], c[1], D[c[0]]); }).join("") + (CAMPOS.some(function (c) { return c[0] === "corta"; }) ? '<label>Género<select data-p="genero"><option value="f"' + (D.genero === "f" ? " selected" : "") + '>Femenino</option><option value="m"' + (D.genero === "m" ? " selected" : "") + ">Masculino</option></select></label>" : "") + "</div></div>" +
       "<h2>Jugadores (" + D.jugadoras.length + ')</h2>' + D.jugadoras.map(jugadorHTML).join("") + '<button class="sec" type="button" id="addj">+ Agregar jugador</button>' +
       "<h2>MVP de la semana</h2>" + D.semanas.map(semanaHTML).join("") + '<button class="sec" type="button" id="addw">+ Agregar MVP</button>';
-    D.jugadoras.forEach(function (j, i) { var t = document.querySelector('[data-tipo="' + i + '"]'); if (t) t.value = j.accion || !j.foto ? "accion" : "foto"; });
+    D.jugadoras.forEach(function (j, i) { var t = document.querySelector('[data-tipo="' + i + '"]'); if (t) t.value = (j.accion || !j.foto) ? "accion" : "foto"; });
   }
   function estado() { $("#estado").textContent = dirty ? "Hay cambios sin guardar" : "Sin cambios"; $("#guardar").disabled = !dirty; }
   function marcar() { dirty = true; estado(); }
@@ -156,7 +155,7 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
     var i = +t.dataset.foto, j = D.jugadoras[i], tipo = document.querySelector('[data-tipo="' + i + '"]').value, file = t.files[0];
     msg("Subiendo foto…");
     reducir(file, tipo === "foto" || file.type === "image/png").then(function (data) { return post("../api/foto", { nombre: j.nombre + "-" + j.apellido, dataUrl: data }); }).then(function (r) {
-      if (tipo === "accion") { j.accion = r.ruta; j.modo = "foto"; } else { j.foto = r.ruta; delete j.accion; delete j.modo; }
+      if (tipo === "accion") { j.accion = r.ruta; j.modo = "foto"; } else { j.foto = r.ruta; }
       pintar(); marcar(); msg("Foto subida. Falta guardar cambios.", "ok");
     }).catch(fallo);
   });
