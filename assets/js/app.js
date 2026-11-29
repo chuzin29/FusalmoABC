@@ -43,27 +43,27 @@
   /* ---------- Tarjeta ---------- */
   var CROWN = '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M3 14L2 5l5 4 5-7 5 7 5-4-1 9Z"/></svg>';
   var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
-  /* Franja bajo la tarjeta interior: MVP más reciente del jugador; si no ha sido MVP, solo la temporada (no se inventa nada). */
+  /* Texto bajo el número: MVP más reciente del jugador o, si no, su rol. */
   function franja(j) {
     var T = (window.TODOS || []).filter(function (t) { return t.jugadoras.indexOf(j) > -1; })[0] || {};
     var m = (T.semanas || []).filter(function (s) { return s.mvp === j.numero; }).pop();
-    if (m) return { mvp: true, a: "MVP DEL JUEGO " + m.juego, b: [m.rival ? "vs " + m.rival : "", m.marcador, m.linea ? "Ef " + m.linea.ef : ""].filter(Boolean).join(" · ") };
-    return { mvp: false, a: (T.temporada || E.temporada || "").toUpperCase(), b: "Liga de Desarrollo FESABAL" + (j.stats.pj != null ? " · PJ " + j.stats.pj : "") };
+    var rol = j.rol || (m ? "MVP" : "Fusalmo");
+    return { texto: rol, corona: !!m || /^Capit/.test(rol) };
   }
   function inner(j) {
     var nm = j.nombre + " " + j.apellido, src = j.accion || j.foto;
-    var ph = src ? '<div class="fz-win"><img class="fz-ph' + (j.modo === "foto" ? " full" : "") + '"' + (j.enc ? ' style="object-position:' + esc(j.enc) + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false"></div>' : "";
-    var ap = esc(j.apellido.toUpperCase());
-    var fs = Math.min(12.5, 48 / (j.apellido.length * 0.6)).toFixed(2);
+    var ph = src ? '<img class="fz-ph' + (j.modo === "foto" ? " full" : "") + '"' + (j.enc ? ' style="object-position:' + esc(j.enc) + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
+      : '<span class="fz-ini" aria-hidden="true">' + esc(j.nombre.charAt(0)) + "</span>";
+    var ap = esc(j.apellido.toUpperCase()), f = franja(j);
+    var fs = Math.min(15, 56 / (j.apellido.length * 0.6)).toFixed(2);
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
     var num = j.numero == null ? "" : '<span class="fz-num" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
-    var f = franja(j), rol = j.rol ? " · " + j.rol : "";
     return '<div class="card-in">' +
-      '<div class="face front fz">' + '<span class="fz-ini" aria-hidden="true">' + esc(j.nombre.charAt(0)) + "</span>" + ph +
+      '<div class="face front fz">' + ph + '<i class="fz-shade"></i><i class="fz-frame"></i>' +
         '<img class="fz-logo" src="assets/tarjeta/logo.png" alt="" draggable="false"><span class="fz-brand">FUSALMO</span>' +
         '<div class="fz-name"><span class="fz-fn">' + esc(j.nombre) + '</span><span class="fz-ln" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
-        '<div class="fz-club"><b>FUSALMO BASKETBALL CLUB</b><span>' + esc((j.cat || E.corta || "") + rol) + "</span></div>" +
-        '<div class="fz-band">' + (f.mvp ? CROWN : "") + "<div><b>" + esc(f.a) + "</b><span>" + esc(f.b) + "</span></div></div>" +
+        '<div class="fz-role"><i></i>' + (f.corona ? CROWN : "") + "<b>" + esc(f.texto) + "</b><i></i></div>" +
+        '<div class="fz-bl">FUSALMO<br><small>BASKETBALL CLUB</small></div><div class="fz-br">' + esc(j.cat || E.corta || "") + "</div>" +
         '<div class="foil"></div></div>' +
       '<div class="face back"><div class="bgc"></div>' +
         '<div class="bk"><img class="logo-s" src="assets/tarjeta/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +

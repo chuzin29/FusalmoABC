@@ -10,16 +10,16 @@
   function url(j) { return location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#perfil-" + key(j); }
   var DISP = "'Barlow Condensed','Arial Narrow',Impact,sans-serif", UI = "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
   var SCRIPT = "'Great Vibes','Snell Roundhand','Brush Script MT',cursive";
-  /* Dibuja la misma tarjeta que la página (medidas en centésimas del ancho: 100 × 150). */
+  /* Dibuja la misma tarjeta que la página (medidas en centésimas del ancho: 100 × 140). */
   async function dibujar(j) {
     try { await Promise.all([document.fonts.load("100px 'Great Vibes'"), document.fonts.load("italic 900 100px 'Barlow Condensed'"), document.fonts.load("italic 800 100px 'Barlow Condensed'"), document.fonts.load("700 100px 'Instrument Sans'")]); await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
     var bg = await img("assets/tarjeta/fondo.svg"), logo = await img("assets/tarjeta/logo.png"), ph = await img(j.accion || j.foto);
     if (!bg) throw new Error("sin fondo");
     var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#102146"); g.addColorStop(.5, "#030D23"); g.addColorStop(1, "#081532"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    var X = 70, Y = 190, CW = 940, k = CW / 100;
-    c.save(); c.shadowColor = "rgba(24,66,163,.8)"; c.shadowBlur = 90; rr(c, X, Y, CW, 150 * k, 3 * k); c.fillStyle = "#081532"; c.fill(); c.restore();
-    c.save(); c.translate(X, Y); c.scale(k, k); rr(c, 0, 0, 100, 150, 3); c.clip(); c.drawImage(bg, 0, 0, 100, 150);
+    var X = 70, Y = 190, CW = 940, k = CW / 100, CH = 140;
+    c.save(); c.shadowColor = "rgba(24,66,163,.8)"; c.shadowBlur = 90; rr(c, X, Y, CW, CH * k, 3 * k); c.fillStyle = "#081532"; c.fill(); c.restore();
+    c.save(); c.translate(X, Y); c.scale(k, k); rr(c, 0, 0, 100, CH, 5); c.clip(); c.drawImage(bg, 0, 0, 100, CH);
     function grad(y0, y1, stops) { var q = c.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s) { q.addColorStop(s[0], s[1]); }); return q; }
     function txt(t, x, y, size, font, color, align, max, space) {
       /* El texto se mide a 10x para que el navegador no redondee tamaños pequeños. */
@@ -28,37 +28,35 @@
       c.fillStyle = color; c.fillText(t, 0, 0); c.restore();
     }
     var D9 = "italic 900 # " + DISP, D8 = "italic 800 # " + DISP, U7 = "700 # " + UI;
-    c.globalAlpha = .2; txt(j.nombre.charAt(0), 30, 51, 62, "# " + SCRIPT, "#5D6883"); c.globalAlpha = 1;
     if (ph) {
-      /* La foto se desvanece hacia abajo en un lienzo aparte, para no dejar bordes sobre el fondo. */
-      var o = document.createElement("canvas"); o.width = 920; o.height = 1140; var q = o.getContext("2d"); q.scale(10, 10);
-      var full = j.modo === "foto", s = full ? Math.max(92 / ph.width, 114 / ph.height) : Math.min(92 / ph.width, 93 / ph.height), pw = ph.width * s, hh = ph.height * s;
-      q.drawImage(ph, full ? (92 - pw) / 2 : 0, full ? 0 : 114 - hh, pw, hh);
-      q.globalCompositeOperation = "destination-in"; q.fillStyle = grad(80, 114, [[0, "rgba(0,0,0,1)"], [1, "rgba(0,0,0,0)"]]); q.fillRect(0, 0, 92, 114);
-      c.drawImage(o, 4, 5, 92, 114);
-    }
-    if (logo) c.drawImage(logo, 9, 10, 14, 14);
-    txt("FUSALMO", 91, 17.2, 5.2, D9, "#E8EDF7", "right", 44, .18);
-    c.save(); c.shadowColor = "rgba(3,13,35,.95)"; c.shadowBlur = 20;
-    txt(j.nombre, 91, 72, 12.5, "# " + SCRIPT, "#D1D8E7", "right", 48);
-    txt(j.apellido.toUpperCase(), 91, 83.5, 12.5, D9, "#E8EDF7", "right", 48);
+      var full = j.modo === "foto", s = full ? Math.max(100 / ph.width, CH / ph.height) : Math.min(100 / ph.width, CH * .9 / ph.height), pw = ph.width * s, hh = ph.height * s;
+      c.drawImage(ph, full ? (100 - pw) / 2 : 0, full ? 0 : CH - hh, pw, hh);
+    } else { c.globalAlpha = .2; txt(j.nombre.charAt(0), 29, 55, 62, "# " + SCRIPT, "#5D6883"); c.globalAlpha = 1; }
+    c.fillStyle = grad(0, CH, [[0, "rgba(3,13,35,.45)"], [.2, "rgba(3,13,35,0)"], [.55, "rgba(3,13,35,0)"], [1, "rgba(3,13,35,.9)"]]); c.fillRect(0, 0, 100, CH);
+    rr(c, .4, .4, 99.2, CH - .8, 4.6); c.lineWidth = .8; c.strokeStyle = "#37496E"; c.stroke();
+    if (logo) c.drawImage(logo, 6, 5, 17, 17);
+    txt("FUSALMO", 94, 11, 3.8, "500 # " + UI, "#E8EDF7", "right", 50, .5);
+    c.fillStyle = "rgba(232,237,247,.6)"; c.fillRect(63, 15, 31, .3);
+    c.save(); c.shadowColor = "#030D23"; c.shadowBlur = 20;
+    txt(j.nombre, 94, 68, 17, "# " + SCRIPT, "#D1D8E7", "right", 58);
+    [[1.1, "#030D23"], [.7, "#102146"], [.35, "#37496E"], [0, "#E8EDF7"]].forEach(function (d) { txt(j.apellido.toUpperCase(), 94 + d[0], 81 + d[0], 15, D9, d[1], "right", 58); });
     c.restore();
     if (j.numero != null) {
       var n = "#" + j.numero;
-      [[1.2, "#030D23"], [.8, "#102146"], [.4, "#37496E"]].forEach(function (d) { txt(n, 90 + d[0], 101.5 + d[0], 25, D9, d[1], "right"); });
-      c.save(); c.translate(90, 101.5); c.scale(.1, .1); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "italic 900 250px " + DISP;
-      c.fillStyle = grad(-105, 105, [[0, "#E8EDF7"], [.48, "#D1D8E7"], [.62, "#5D6883"], [1, "#E8EDF7"]]); c.fillText(n, 0, 0); c.restore();
+      [[1.6, "#030D23"], [1.1, "#102146"], [.55, "#37496E"]].forEach(function (d) { txt(n, 92 + d[0], 100 + d[0], 31, D9, d[1], "right"); });
+      c.save(); c.translate(92, 100); c.scale(.1, .1); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "italic 900 310px " + DISP;
+      c.lineWidth = 11; c.lineJoin = "round"; c.strokeStyle = "#E8EDF7"; c.strokeText(n, 0, 0); c.fillStyle = "#1842A3"; c.fillText(n, 0, 0); c.restore();
     }
     var f = window.CAP.franja(j);
-    c.fillStyle = "#37496E"; c.fillRect(9, 118.5, 82, .25); c.fillRect(9, 129.25, 82, .25);
-    txt(f.a, 50, 122.2, 4.1, D9, "#E8EDF7", "center", 66, .08);
-    txt(f.b, 50, 126.4, 2.4, "500 # " + UI, "#D1D8E7", "center", 72);
-    if (f.mvp) { c.fillStyle = "#D1D8E7"; c.beginPath(); [[10, 122], [11.8, 123.5], [13.3, 121.4], [14.8, 123.5], [16.5, 122], [15.8, 126], [10.7, 126]].forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](p[0], p[1]); }); c.fill(); }
-    txt("FUSALMO BASKETBALL CLUB", 50, 135.4, 4.1, D8, "#E8EDF7", "center", 80, .08);
-    txt(((j.cat || EQ.corta || "") + (j.rol ? " · " + j.rol : "")).toUpperCase(), 50, 140, 2.5, U7, "#D1D8E7", "center", 78, .22);
+    c.fillStyle = grad(0, 1, [[0, "rgba(209,216,231,.7)"], [1, "rgba(209,216,231,.7)"]]); c.fillRect(36, 115, 58, .3); c.fillRect(36, 126, 58, .3);
+    if (f.corona) { c.fillStyle = "#E8EDF7"; c.beginPath(); [[62, 117], [63.7, 118.4], [65, 116.4], [66.3, 118.4], [68, 117], [67.3, 120], [62.7, 120]].forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](p[0], p[1]); }); c.fill(); }
+    txt(f.texto.toUpperCase(), 65, f.corona ? 122.8 : 120.6, 3.9, "500 # " + UI, "#E8EDF7", "center", 56, .6);
+    txt("FUSALMO", 6, 130.5, 3.3, "500 # " + UI, "#E8EDF7", "left", 40, .3);
+    txt("BASKETBALL CLUB", 6, 134.8, 2.6, "500 # " + UI, "#D1D8E7", "left", 48, .26);
+    txt(j.cat || EQ.corta || "", 94, 132.5, 5.6, "# " + SCRIPT, "#D1D8E7", "right", 32);
     c.restore();
-    txt2("Mira mi tarjeta", Y + 150 * k + 90, "800 66px " + UI, "#E8EDF7");
-    txt2((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), Y + 150 * k + 160, "500 34px " + UI, "#D1D8E7");
+    txt2("Mira mi tarjeta", Y + CH * k + 90, "800 66px " + UI, "#E8EDF7");
+    txt2((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), Y + CH * k + 160, "500 34px " + UI, "#D1D8E7");
     function txt2(t, y, font, color) { c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = font; c.fillStyle = color; c.fillText(t, W / 2, y); }
     return cv;
   }
