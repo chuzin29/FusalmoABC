@@ -54,7 +54,7 @@
     var ghostImg = ghost ? '<img class="ghost-ph' + (j.accion ? "" : " bust") + '" src="' + esc(ghost) + '" alt="" loading="lazy" draggable="false">' : "";
     var fs = Math.min(15.5, 46 / (j.apellido.length * 0.47)).toFixed(1);
     var rol = j.rol || "", ap = esc(j.apellido.toUpperCase());
-    var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
+    var st = STATS.map(function (s) { return "<div><dd>" + v(j.stats[s[0]]) + "</dd><dt>" + s[1] + "</dt></div>"; }).join("");
     var num = j.numero == null ? "" : '<span class="x3d bign" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
     return '<div class="card-in">' +
       '<div class="face front"><div class="bgc">' + ghostImg + STRK + '<div class="shade"></div>' + (j.modo === "foto" ? cut : "") + '</div>' + (j.modo === "foto" ? "" : cut) + LOGO +
@@ -63,9 +63,15 @@
         (rol ? '<div class="role"><i></i>' + (/^Capit/.test(rol) ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" : "") +
         '<div class="bl">FUSALMO<br><small>BASKETBALL CLUB</small></div><div class="br">' + esc(j.cat || E.corta || "") + '</div>' +
         '<div class="foil"></div></div>' +
-      '<div class="face back"><div class="bgc">' + STRK + '<div class="shade"></div></div>' +
-        '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
-        '<div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div><div class="foil"></div></div>' +
+      '<div class="face back"><div class="bgc"></div>' +
+        '<div class="rv2">' +
+          '<header><img src="assets/logo.png" alt="" draggable="false"><span>' + esc(E.temporada) + "</span></header>" +
+          '<div class="rv2-id">' + (j.numero == null ? "" : '<b class="rv2-num">#' + esc(j.numero) + "</b>") +
+            '<div><span class="rv2-fn">' + esc(j.nombre) + '</span><span class="rv2-ln" style="font-size:' + Math.min(10.5, 48 / (j.apellido.length * 0.66)).toFixed(2) + 'cqw">' + ap + "</span></div></div>" +
+          '<dl class="rv2-st">' + st + "</dl>" +
+          '<p class="rv2-q">“' + esc(j.frase) + '”</p>' +
+          '<footer><span>FUSALMO<small>BASKETBALL CLUB</small></span><em>' + esc(j.cat || E.corta || "") + "</em></footer>" +
+        '</div><div class="foil"></div></div>' +
       "</div>";
   }
   function mount(el, j, i) { el.dataset.i = i; el.setAttribute("aria-label", "Tarjeta de " + j.nombre + " " + j.apellido); el.innerHTML = inner(j); }

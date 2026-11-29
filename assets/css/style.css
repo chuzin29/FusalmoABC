@@ -580,3 +580,27 @@ html .pf-card, html[data-theme="light"] .pf-card { background: none; border: 0; 
 .card .face.front .cut.photo ~ * { pointer-events: none; }
 .card .txt .fn { text-shadow: 0 0 1.2cqw #02030f, 0 .6cqw 1.6cqw #02030f; }
 .card .mono { opacity: .28; font-size: 38cqw; }
+
+/* ---------- Reverso de la tarjeta ---------- */
+.card .face.back .bgc { background: radial-gradient(90% 55% at 100% 0%, #1b3590 0%, transparent 70%), linear-gradient(180deg, #0c1445 0%, #070b28 55%, #03040f 100%); }
+.rv2 { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6cqw 7cqw 5.5cqw; color: #fff; text-align: left; }
+.rv2 header { display: flex; justify-content: space-between; align-items: center; }
+.rv2 header img { width: 14cqw; height: 14cqw; border-radius: 50%; }
+.rv2 header span { font-size: 3.2cqw; font-weight: 500; letter-spacing: .38em; text-transform: uppercase; padding-bottom: 1.6cqw; border-bottom: .3cqw solid rgba(255,255,255,.5); }
+.rv2-id { display: flex; align-items: center; gap: 4cqw; }
+.rv2-num, .rv2-ln, .rv2-st dd { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-style: italic; font-weight: 900; line-height: 1; }
+.rv2-num { font-size: 19cqw; color: #dfe4f4; padding-right: 4cqw; border-right: .4cqw solid #2952dc; white-space: nowrap; }
+.rv2-id div { min-width: 0; }
+.rv2-fn { display: block; font-family: "Great Vibes", "Snell Roundhand", cursive; font-size: 10cqw; line-height: 1.1; color: #8ea8ff; }
+.rv2-ln { display: block; text-transform: uppercase; white-space: nowrap; }
+.rv2-st { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-block: .3cqw solid rgba(142,168,255,.35); }
+.rv2-st div { display: flex; flex-direction: column; align-items: center; padding: 4cqw 0 3.4cqw; }
+.rv2-st div:not(:nth-child(3n+1)) { border-left: .3cqw solid rgba(142,168,255,.2); }
+.rv2-st div:nth-child(n+4) { border-top: .3cqw solid rgba(142,168,255,.2); }
+.rv2-st dd { margin: 0; font-size: 10cqw; font-variant-numeric: tabular-nums; }
+.rv2-st dt { font-size: 2.7cqw; font-weight: 700; letter-spacing: .2em; color: #8ea8ff; margin-top: .8cqw; }
+.rv2-q { margin: 0; font-size: 3.8cqw; line-height: 1.45; font-style: italic; text-align: center; padding: 0 2cqw; color: rgba(255,255,255,.9); }
+.rv2 footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.rv2 footer span { font-size: 3.1cqw; font-weight: 500; letter-spacing: .3em; line-height: 1.5; }
+.rv2 footer small { display: block; font-size: 2.4cqw; letter-spacing: .24em; opacity: .75; }
+.rv2 footer em { font-family: "Great Vibes", "Snell Roundhand", cursive; font-style: normal; font-size: 5.4cqw; color: #8ea8ff; }
