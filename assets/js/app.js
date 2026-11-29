@@ -54,15 +54,15 @@
     var nm = j.nombre + " " + j.apellido, src = j.accion || j.foto;
     var ph = src ? '<div class="fz-win"><img class="fz-ph' + (j.modo === "foto" ? " full" : "") + '"' + (j.enc ? ' style="object-position:' + esc(j.enc) + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false"></div>' : "";
     var ap = esc(j.apellido.toUpperCase()), full = nm.toUpperCase();
-    var fs = Math.min(15, 62 / (j.apellido.length * 0.6)).toFixed(2);
+    var fs = Math.min(15, 54 / (j.apellido.length * 0.6)).toFixed(2);
     var ffs = Math.min(8.4, 80 / (full.length * 0.6)).toFixed(2);
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
-    var num = j.numero == null ? "" : '<span class="fz-num" data-t="' + esc(j.numero) + '">' + esc(j.numero) + "</span>";
+    var num = j.numero == null ? "" : '<span class="fz-num" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
     var f = franja(j), rol = j.rol ? " · " + j.rol : "";
     return '<div class="card-in">' +
-      '<div class="face front fz">' + '<span class="fz-ini" aria-hidden="true">' + esc(j.nombre.charAt(0)) + "</span>" + num + ph +
+      '<div class="face front fz">' + '<span class="fz-ini" aria-hidden="true">' + esc(j.nombre.charAt(0)) + "</span>" + ph +
         '<img class="fz-logo" src="assets/tarjeta/logo.png" alt="" draggable="false"><span class="fz-brand">FUSALMO</span>' +
-        '<div class="fz-name"><span class="fz-fn">' + esc(j.nombre) + '</span><span class="fz-ln" style="font-size:' + fs + 'cqw">' + ap + "</span></div>" +
+        '<div class="fz-name"><span class="fz-fn">' + esc(j.nombre) + '</span><span class="fz-ln" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
         '<div class="fz-club"><b>FUSALMO BASKETBALL CLUB</b><span>' + esc((j.cat || E.corta || "") + rol) + "</span></div>" +
         '<div class="fz-band">' + (f.mvp ? CROWN : "") + "<div><b>" + esc(f.a) + "</b><span>" + esc(f.b) + "</span></div></div>" +
         '<span class="fz-full" style="font-size:' + ffs + 'cqw">' + esc(full) + "</span>" +

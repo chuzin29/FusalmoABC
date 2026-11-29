@@ -29,23 +29,23 @@
     }
     var D9 = "italic 900 # " + DISP, D8 = "italic 800 # " + DISP, U7 = "700 # " + UI;
     c.globalAlpha = .28; txt(j.nombre.charAt(0), 33, 43, 62, "# " + SCRIPT, "#5D6883"); c.globalAlpha = 1;
-    if (j.numero != null) {
-      var n = String(j.numero);
-      [[1.8, "#030D23"], [1.2, "#102146"], [.6, "#37496E"]].forEach(function (d) { txt(n, 51 + d[0], 50 + d[0], 56, D9, d[1]); });
-      c.save(); c.translate(51, 50); c.scale(.1, .1); c.textAlign = "center"; c.textBaseline = "middle"; c.font = "italic 900 560px " + DISP;
-      c.fillStyle = grad(-230, 230, [[0, "#E8EDF7"], [.48, "#D1D8E7"], [.62, "#5D6883"], [1, "#E8EDF7"]]); c.fillText(n, 0, 0); c.restore();
-    }
     if (ph) {
       c.save(); rr(c, 16, 11.5, 69, 103, 3.6); c.clip();
       if (j.modo === "foto") { var s = Math.max(69 / ph.width, 103 / ph.height); c.drawImage(ph, 16 + (69 - ph.width * s) / 2, 11.5, ph.width * s, ph.height * s); }
-      else { var s2 = Math.min(69 / ph.width, 78 / ph.height); c.drawImage(ph, 50.5 - ph.width * s2 / 2, 114.5 - ph.height * s2, ph.width * s2, ph.height * s2); }
+      else { var s2 = Math.min(69 / ph.width, 78 / ph.height); c.drawImage(ph, 16, 114.5 - ph.height * s2, ph.width * s2, ph.height * s2); }
       c.fillStyle = grad(60, 114, [[0, "rgba(3,13,35,0)"], [.65, "rgba(3,13,35,.85)"], [1, "#030D23"]]); c.fillRect(16, 60, 69, 55); c.restore();
     }
     if (logo) c.drawImage(logo, 19, 14.5, 13, 13);
     txt("FUSALMO", 81.5, 21, 5.6, D9, "#E8EDF7", "right", 40, .12);
     c.save(); c.shadowColor = "rgba(3,13,35,.95)"; c.shadowBlur = 20;
-    txt(j.nombre, 50.5, 78, 15, "# " + SCRIPT, "#D1D8E7", "center", 64);
-    txt(j.apellido.toUpperCase(), 50.5, 91.5, 15, D9, "#E8EDF7", "center", 64);
+    txt(j.nombre, 82, 46, 15, "# " + SCRIPT, "#D1D8E7", "right", 54);
+    txt(j.apellido.toUpperCase(), 82, 59, 15, D9, "#E8EDF7", "right", 54);
+    if (j.numero != null) {
+      var n = "#" + j.numero;
+      [[1.2, "#030D23"], [.8, "#102146"], [.4, "#37496E"]].forEach(function (d) { txt(n, 80 + d[0], 82.5 + d[0], 31, D9, d[1], "right"); });
+      c.save(); c.translate(80, 82.5); c.scale(.1, .1); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "italic 900 310px " + DISP;
+      c.fillStyle = grad(-130, 130, [[0, "#E8EDF7"], [.48, "#D1D8E7"], [.62, "#5D6883"], [1, "#E8EDF7"]]); c.fillText(n, 0, 0); c.restore();
+    }
     c.restore();
     c.fillStyle = "#1842A3"; c.fillRect(39, 100.5, 23, .5);
     txt("FUSALMO BASKETBALL CLUB", 50.5, 105, 4.3, D8, "#E8EDF7", "center", 63, .06);
