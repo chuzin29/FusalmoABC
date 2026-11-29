@@ -15,6 +15,9 @@
    "numero": 1,
    "posicion": "Jugador",
    "rol": "Capitán",
+   "modo": "foto",
+   "accion": "assets/fotos/lizandro-maravilla.jpg",
+   "enc": "50% 0%",
    "ext": {
     "mpj": "35:10",
     "ast": 10,

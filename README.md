@@ -9,7 +9,7 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 - La sección «MVP de la semana» muestra el MVP más reciente de cada equipo y permite cambiar de equipo.
 
 ## Pendiente
-- **Fotos que faltan: todas.** 16F: Greidys Canales (#2), Alice Martínez (#5), Meli Guzmán (#12), Ileana Zavala (#15), Karina Escobar (#17), Daniela Peña (#4), Nicole Arias (#6), Emery López (#8), Karen Cuéllar (#9), Génesis Campos (#33), María Velis (#11). 14M: Lizandro Maravilla (#1), Matías López (#2), Kenneth Oviedo (#4), Mathías Rivas (#21), Axel Méndez (#30), Guillermo Pineda (#0), Iván Mejía (#11), Andrés Valladares (#12), Marcos Cruz (#14) y Lucas Pineda (#23). Mientras tanto salen sus iniciales.
+- **Fotos que faltan: todas.** 16F: Greidys Canales (#2), Alice Martínez (#5), Meli Guzmán (#12), Ileana Zavala (#15), Karina Escobar (#17), Daniela Peña (#4), Nicole Arias (#6), Emery López (#8), Karen Cuéllar (#9), Génesis Campos (#33), María Velis (#11). 14M: Matías López (#2), Kenneth Oviedo (#4), Mathías Rivas (#21), Axel Méndez (#30), Guillermo Pineda (#0), Iván Mejía (#11), Andrés Valladares (#12), Marcos Cruz (#14) y Lucas Pineda (#23). Mientras tanto salen sus iniciales.
 - **Colores:** basados en el uniforme (azul marino y platinado), no en el naranja del logo; confirmar con el cliente cuando haya fotos con uniforme.
 - **Compartir en historias:** probar en celulares reales con Instagram instalado (Android e iPhone); en iPhone puede no aparecer «Historias» directo.
 - **Vista previa del enlace con imagen** (`og:image`): falta el dominio final de la página para poner el escudo.
@@ -43,6 +43,7 @@ Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el c
 3. Subir `?v=` en `index.html` de los archivos cambiados y escribir aquí el cambio.
 
 ## Cambios
+- 29/11/2026: foto de acción de Lizandro Maravilla (#1, 14M).
 - Versión inicial a partir del diseño de Capitalinas (recolorado), con el logo del equipo como ícono.
 - Varios equipos: selector, datos por equipo y MVP por equipo; se agregó Fusalmo 14M.
 
