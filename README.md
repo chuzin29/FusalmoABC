@@ -9,6 +9,10 @@ Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausu
 - La sección «MVP de la semana» muestra el MVP más reciente de cada equipo y permite cambiar de equipo.
 
 ## Pendiente
+- **Fotos que faltan: todas.** 16F: Greidys Canales (#2), Alice Martínez (#5), Meli Guzmán (#12), Ileana Zavala (#15), Karina Escobar (#17), Daniela Peña (#4), Nicole Arias (#6), Emery López (#8), Karen Cuéllar (#9), Génesis Campos (#33), María Velis (#11). 14M: Lizandro Maravilla (#1), Matías López (#2), Kenneth Oviedo (#4), Mathías Rivas (#21), Axel Méndez (#30), Lucas Pineda, Guillermo Pineda, Iván Mejía, Marcos Cruz y Andrés Valladares. Mientras tanto salen sus iniciales.
+- **Colores:** basados en el uniforme (azul marino y platinado), no en el naranja del logo; confirmar con el cliente cuando haya fotos con uniforme.
+- **Compartir en historias:** probar en celulares reales con Instagram instalado (Android e iPhone); en iPhone puede no aparecer «Historias» directo.
+- **Vista previa del enlace con imagen** (`og:image`): falta el dominio final de la página para poner el escudo.
 - Fotos de jugadores (PNG transparente en `assets/fotos/`, luego `foto:` en el archivo del equipo).
 - 14M: números de camiseta de Lucas Pineda, Guillermo Pineda, Iván Mejía, Marcos Cruz y Andrés Valladares (están en null).
 - 16F: falta el MVP del juego 7 (vs Salvadoreñas): hace falta su box score.
