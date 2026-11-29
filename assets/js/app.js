@@ -41,30 +41,35 @@
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   /* ---------- Tarjeta ---------- */
-  var LOGO = '<img class="logo-tl" src="assets/logo.png" alt="" draggable="false">';
-  var STRK = '<svg class="strk" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6af0"/><stop offset="1" stop-color="#0b2178"/></linearGradient></defs><g fill="url(#tg)"><path d="M0 0H42L27 8L36 11L0 40Z"/><path d="M0 4L20 0L10 12L18 15L0 28Z" opacity=".6"/><path d="M0 68L7 76L3 90L12 101L0 120Z"/><path d="M0 96L5 100L0 108Z" opacity=".7"/><path d="M100 104L100 140H58L82 131L74 126Z"/><path d="M100 120L88 140H70L95 128Z" opacity=".6"/><path d="M100 60L94 70L100 86Z" opacity=".5"/></g></svg>';
-  var CROWN = '<svg viewBox="0 0 24 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M3 14L2 5l5 4 5-7 5 7 5-4-1 9Z"/></svg>';
+  var CROWN = '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M3 14L2 5l5 4 5-7 5 7 5-4-1 9Z"/></svg>';
   var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
+  /* Franja bajo la tarjeta interior: MVP más reciente del jugador; si no ha sido MVP, solo la temporada (no se inventa nada). */
+  function franja(j) {
+    var T = (window.TODOS || []).filter(function (t) { return t.jugadoras.indexOf(j) > -1; })[0] || {};
+    var m = (T.semanas || []).filter(function (s) { return s.mvp === j.numero; }).pop();
+    if (m) return { mvp: true, a: "MVP DEL JUEGO " + m.juego, b: [m.rival ? "vs " + m.rival : "", m.marcador, m.linea ? "Ef " + m.linea.ef : ""].filter(Boolean).join(" · ") };
+    return { mvp: false, a: (T.temporada || E.temporada || "").toUpperCase(), b: "Liga de Desarrollo FESABAL" + (j.stats.pj != null ? " · PJ " + j.stats.pj : "") };
+  }
   function inner(j) {
-    var full = j.accion && j.modo !== "foto", nm = j.nombre + " " + j.apellido;
-    var cut = j.modo === "foto" ? '<img class="cut photo" style="object-position:'+(j.enc||"40% 0%")+'" src="' + esc(j.accion) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
-      : j.foto ? '<img class="cut ' + (full ? "full" : "bust") + '" src="' + esc(j.foto) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
-      : '<div class="mono" aria-hidden="true">' + esc(j.nombre.charAt(0) + j.apellido.charAt(0)) + "</div>";
-    var ghost = j.modo === "foto" ? null : (j.accion || j.foto);
-    var ghostImg = ghost ? '<img class="ghost-ph' + (j.accion ? "" : " bust") + '" src="' + esc(ghost) + '" alt="" loading="lazy" draggable="false">' : "";
-    var fs = Math.min(15.5, 46 / (j.apellido.length * 0.47)).toFixed(1);
-    var rol = j.rol || "Fusalmo", ap = esc(j.apellido.toUpperCase());
+    var nm = j.nombre + " " + j.apellido, src = j.accion || j.foto;
+    var ph = src ? '<div class="fz-win"><img class="fz-ph' + (j.modo === "foto" ? " full" : "") + '"' + (j.enc ? ' style="object-position:' + esc(j.enc) + '"' : "") + ' src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false"></div>' : "";
+    var ap = esc(j.apellido.toUpperCase()), full = nm.toUpperCase();
+    var fs = Math.min(15, 62 / (j.apellido.length * 0.6)).toFixed(2);
+    var ffs = Math.min(8.4, 80 / (full.length * 0.6)).toFixed(2);
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
-    var num = j.numero == null ? "" : '<span class="x3d bign" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
+    var num = j.numero == null ? "" : '<span class="fz-num" data-t="' + esc(j.numero) + '">' + esc(j.numero) + "</span>";
+    var f = franja(j), rol = j.rol ? " · " + j.rol : "";
     return '<div class="card-in">' +
-      '<div class="face front"><div class="bgc">' + ghostImg + STRK + '<div class="shade"></div>' + (j.modo === "foto" ? cut : "") + '</div>' + (j.modo === "foto" ? "" : cut) + LOGO +
-        '<div class="tr">FUSALMO</div>' +
-        '<div class="txt"><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
-        '<div class="role"><i></i>' + (/^Capit/.test(rol) ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" +
-        '<div class="bl">FUSALMO<br><small>BASKETBALL CLUB</small></div><div class="br">' + esc(j.cat || E.corta || "") + '</div>' +
+      '<div class="face front fz">' + '<span class="fz-ini" aria-hidden="true">' + esc(j.nombre.charAt(0)) + "</span>" + num + ph +
+        '<img class="fz-logo" src="assets/tarjeta/logo.png" alt="" draggable="false"><span class="fz-brand">FUSALMO</span>' +
+        '<div class="fz-name"><span class="fz-fn">' + esc(j.nombre) + '</span><span class="fz-ln" style="font-size:' + fs + 'cqw">' + ap + "</span></div>" +
+        '<div class="fz-club"><b>FUSALMO BASKETBALL CLUB</b><span>' + esc((j.cat || E.corta || "") + rol) + "</span></div>" +
+        '<div class="fz-band">' + (f.mvp ? CROWN : "") + "<div><b>" + esc(f.a) + "</b><span>" + esc(f.b) + "</span></div></div>" +
+        '<span class="fz-full" style="font-size:' + ffs + 'cqw">' + esc(full) + "</span>" +
+        '<span class="fz-url">chuzin29.github.io</span>' +
         '<div class="foil"></div></div>' +
-      '<div class="face back"><div class="bgc">' + STRK + '<div class="shade"></div></div>' +
-        '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
+      '<div class="face back"><div class="bgc"></div>' +
+        '<div class="bk"><img class="logo-s" src="assets/tarjeta/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
         '<div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div><div class="foil"></div></div>' +
       "</div>";
   }
@@ -265,7 +270,7 @@
     var n = 0; (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(function (p) { p.vy += .38; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else cv.remove(); })();
   }
   var _open = open; open = function (i, from) { _open(i, from); confetti(); };
-  window.CAP = { mount: mount, tilt: tilt };
+  window.CAP = { mount: mount, tilt: tilt, franja: franja };
   /* pausa el efecto líquido cuando el título no se ve */
   var symEl = document.querySelector(".sym");
   if (symEl && window.IntersectionObserver) new IntersectionObserver(function (en) { symEl.style.filter = en[0].isIntersecting ? "" : "none"; }).observe(symEl);
