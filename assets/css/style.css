@@ -609,3 +609,7 @@ html .pf-card, html[data-theme="light"] .pf-card { background: none; border: 0; 
 .card .txt .fn, .card .rv2-fn { font-family: "Dancing Script", "Segoe Script", cursive; font-weight: 600; }
 .card .txt .fn { font-size: 14cqw; line-height: 1.05; }
 .card .rv2-fn { font-size: 8.5cqw; }
+/* Safari (iPhone) deja ver textos de la cara oculta al voltear: se oculta la cara completa a mitad del giro. */
+.card .face { transition: visibility 0s linear .14s; }
+.card.flip .face.front, .card:not(.flip) .face.back { visibility: hidden; }
+html .card.card .txt, html .card.card .txt > * { transform: none !important; transition: none !important; }
