@@ -101,7 +101,7 @@
   $("#pfPrev").addEventListener("click", function () { go(-1); });
   $("#pfNext").addEventListener("click", function () { go(1); });
   $("#pfShare").addEventListener("click", function () {
-    var url = location.origin + location.pathname + "#perfil-" + key(J[cur]), t = $("#pfToast");
+    var url = location.origin + location.pathname + location.search + "#perfil-" + key(J[cur]), t = $("#pfToast");
     function done(msg) { t.textContent = msg; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 1800); }
     if (navigator.share) navigator.share({ title: J[cur].nombre + " " + J[cur].apellido, url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done("Enlace copiado"); }, function () { done(url); });
