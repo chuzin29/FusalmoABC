@@ -25,7 +25,7 @@
     { nombre: "Guillermo", apellido: "Pineda", numero: 0, posicion: "Jugador", ext: { mpj: "20:47", ast: 2, reb: 23, rec: 4, blq: 0, tri: 0, ef: 18, pm: -83, per: 6 },
       frase: "3.83 rebotes por juego en menos de 21 minutos.",
       stats: { pj: 6, pts: 16, ppp: 2.67, rpp: 3.83, app: 0.33, rop: 0.67, tl: null } },
-    { nombre: "Iván", apellido: "Mejía", numero: 11, posicion: "Jugador", ext: { mpj: "27:25", ast: 7, reb: 12, rec: 7, blq: 1, tri: 0, ef: -12, pm: -119, per: 6 },
+    { nombre: "Iván", apellido: "Mejía", numero: 11, posicion: "Jugador", modo: "foto", accion: "assets/fotos/ivan-mejia.jpg", enc: "66% 0%", ext: { mpj: "27:25", ast: 7, reb: 12, rec: 7, blq: 1, tri: 0, ef: -12, pm: -119, per: 6 },
       frase: "7 asistencias y 7 robadas: juega para el equipo.",
       stats: { pj: 6, pts: 3, ppp: 0.5, rpp: 2, app: 1.17, rop: 1.17, tl: null } },
     { nombre: "Marcos", apellido: "Cruz", numero: 14, posicion: "Jugador", ext: { mpj: "12:30", ast: 1, reb: 7, rec: 0, blq: 0, tri: 0, ef: 5, pm: -81, per: 6 },

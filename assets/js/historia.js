@@ -19,11 +19,6 @@
     var ap = j.apellido.toUpperCase(), num = j.numero != null ? "#" + j.numero : "";
     /* fondo */
     var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, hsl("--primary", 1, -36)); g.addColorStop(.5, "#04060b"); g.addColorStop(1, hsl("--primary", 1, -40)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.save(); c.translate(W / 2, H / 2); c.rotate(-.42);
-    [[-900, 150, "--primary", .22], [-560, 90, "--accent", .2], [-330, 230, "--primary", .14], [60, 70, "--accent", .16], [260, 180, "--primary", .18]].forEach(function (b) { c.fillStyle = hsl(b[2], b[3]); c.fillRect(-1700, b[0], 3400, b[1]); });
-    c.restore();
-    c.fillStyle = "rgba(255,255,255,.07)"; for (var gx = 0; gx < 14; gx++) for (var gy = 0; gy < 9; gy++) { c.beginPath(); c.arc(640 + gx * 32, 60 + gy * 32, 3.2, 0, 7); c.fill(); }
-    c.save(); c.translate(70, 1780); c.rotate(-Math.PI / 2); c.font = "italic 900 330px " + DISP; c.textAlign = "left"; c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,.12)"; c.strokeText(ap, 0, 0); c.restore();
     var r = c.createRadialGradient(W * .8, 330, 10, W * .8, 330, 760); r.addColorStop(0, hsl("--primary", .6)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
     /* distintivo MVP */
     var S = (window.SEMANAS || []).filter(function (s) { return s.mvp === j.numero; }), mvp = S.length ? S[S.length - 1] : null;
@@ -36,13 +31,12 @@
     c.fillStyle = hsl("--accent", .85); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 190, Y); c.lineTo(X, Y + 190); c.fill();
     if (num) { c.font = "italic 900 640px " + DISP; c.textAlign = "center"; c.lineWidth = 6; c.strokeStyle = "rgba(255,255,255,.2)"; c.strokeText(num, X + CW * .55, Y + 640); }
     if (!full) { var gl = c.createRadialGradient(X + CW / 2, Y + 560, 20, X + CW / 2, Y + 560, 470); gl.addColorStop(0, hsl("--accent", .38)); gl.addColorStop(1, hsl("--accent", 0)); c.fillStyle = gl; c.fillRect(X, Y, CW, CH); }
-    if (ph) { var s = full ? Math.max(CW / ph.width, CH / ph.height) : Math.min(CW * 1.05 / ph.width, (CH - 260) / ph.height), w = ph.width * s, h = ph.height * s; if (!full) { c.save(); c.shadowColor = hsl("--accent", .8); c.shadowBlur = 38; } c.drawImage(ph, X + (CW - w) * .5, full ? Y + (CH - h) * .15 : Y + CH - h - 120, w, h); if (!full) c.restore(); }
+    if (ph) { var s = full ? Math.max(CW / ph.width, CH / ph.height) : Math.min(CW * 1.05 / ph.width, (CH - 260) / ph.height), w = ph.width * s, h = ph.height * s; if (!full) { c.save(); c.shadowColor = hsl("--accent", .8); c.shadowBlur = 38; } c.drawImage(ph, X + (CW - w) * (full ? (parseFloat(j.enc) || 40) / 100 : .5), full ? Y + (CH - h) * .15 : Y + CH - h - 120, w, h); if (!full) c.restore(); }
     else { c.font = "italic 900 560px " + DISP; c.textAlign = "center"; c.fillStyle = hsl("--primary", .4); c.fillText((j.nombre[0] + j.apellido[0]).toUpperCase(), X + CW / 2, Y + 700); }
     var sh = c.createLinearGradient(0, Y + 380, 0, Y + CH); sh.addColorStop(0, "rgba(3,5,10,0)"); sh.addColorStop(.58, "rgba(3,5,10,.8)"); sh.addColorStop(1, "rgba(3,5,10,.97)"); c.fillStyle = sh; c.fillRect(X, Y, CW, CH);
     var fl = c.createLinearGradient(X, Y, X + CW, Y + CH * .5); fl.addColorStop(0, "rgba(255,255,255,.16)"); fl.addColorStop(.35, "rgba(255,255,255,0)"); c.fillStyle = fl; c.fillRect(X, Y, CW, CH);
     c.restore();
     c.lineWidth = 6; rr(c, X, Y, CW, CH, 62); var bg2 = c.createLinearGradient(X, Y, X + CW, Y + CH); bg2.addColorStop(0, hsl("--accent", 1, 12)); bg2.addColorStop(.5, hsl("--primary", 1, 8)); bg2.addColorStop(1, hsl("--accent", 1, 4)); c.strokeStyle = bg2; c.stroke();
-    c.lineWidth = 2; rr(c, X + 16, Y + 16, CW - 32, CH - 32, 48); c.strokeStyle = "rgba(255,255,255,.22)"; c.stroke();
     if (logo) { c.save(); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 24; c.drawImage(logo, X + 44, Y + 44, 140, 140); c.restore(); }
     c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 38px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "10px"; c.fillText((EQ.nombre || "").toUpperCase().split(" ")[0], X + CW - 46, Y + 92);
     c.font = "600 26px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "4px"; c.fillStyle = hsl("--accent", 1, 12); c.fillText((EQ.corta || "").toUpperCase(), X + CW - 46, Y + 136); if (c.letterSpacing !== undefined) c.letterSpacing = "0px";

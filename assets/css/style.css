@@ -569,3 +569,14 @@ html[data-theme="light"] body { background-color: hsl(224 32% 98%); }
 .eq-tile { text-align: left; }
 .copyright { max-width: 62ch; margin: .9rem auto 0; padding: 0 1rem; text-align: center; font-size: .72rem; line-height: 1.5; color: hsl(var(--muted-foreground)); opacity: .8; }
 .mvp-teams a.on { color: var(--on-accent, #fff); }
+
+/* Una sola tarjeta: sin capas separadas en profundidad, sin marcos ni fondos detrás. */
+.card .face, .card .face > *, .card .txt > *, .card .bk > * { transform-style: flat !important; }
+.card .face > *:not(.foil), .card .txt > *, .card .bk > * { transform: none !important; }
+.card .face { overflow: hidden !important; }
+.card .face.front .strk, .card .face .ghost-ph, .mvp-ring, .mvp-crown { display: none !important; }
+html .pf-card, html[data-theme="light"] .pf-card { background: none; border: 0; box-shadow: none; }
+.lite .card .face { box-shadow: 0 0 0 .5cqw #0b1649; }
+.card .face.front .cut.photo ~ * { pointer-events: none; }
+.card .txt .fn { text-shadow: 0 0 1.2cqw #02030f, 0 .6cqw 1.6cqw #02030f; }
+.card .mono { opacity: .28; font-size: 38cqw; }
