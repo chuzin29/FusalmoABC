@@ -27,7 +27,8 @@
     "tri": 2,
     "ef": 35,
     "pm": -135,
-    "per": 7
+    "per": 7,
+    "tce": 26.67
    },
    "frase": "Capitán: 11 rebotes por juego y 10 asistencias en el torneo.",
    "stats": {
@@ -37,7 +38,7 @@
     "rpp": 11,
     "app": 1.43,
     "rop": 1.43,
-    "tl": null
+    "tl": 29.03
    }
   },
   {
@@ -54,7 +55,8 @@
     "tri": 1,
     "ef": -19,
     "pm": -131,
-    "per": 7
+    "per": 7,
+    "tce": 13.64
    },
    "frase": "2.14 rebotes por juego y un triple en su cuenta.",
    "stats": {
@@ -64,7 +66,7 @@
     "rpp": 2.14,
     "app": 0.29,
     "rop": 0.43,
-    "tl": null
+    "tl": 0
    }
   },
   {
@@ -81,7 +83,8 @@
     "tri": 0,
     "ef": 42,
     "pm": -43,
-    "per": 4
+    "per": 4,
+    "tce": 44.12
    },
    "frase": "8.5 puntos por juego: el máximo anotador del equipo.",
    "stats": {
@@ -91,7 +94,7 @@
     "rpp": 10.75,
     "app": 0,
     "rop": 0.25,
-    "tl": null
+    "tl": 33.33
    }
   },
   {
@@ -108,7 +111,8 @@
     "tri": 0,
     "ef": 0,
     "pm": -55,
-    "per": 5
+    "per": 5,
+    "tce": 12.5
    },
    "frase": "Jugador de la semana en su último juego: siempre suma.",
    "stats": {
@@ -135,7 +139,8 @@
     "tri": 0,
     "ef": -22,
     "pm": -158,
-    "per": 7
+    "per": 7,
+    "tce": 21.05
    },
    "frase": "4.14 puntos y 2.71 rebotes por juego, siempre en la pelea.",
    "stats": {
@@ -145,7 +150,7 @@
     "rpp": 2.71,
     "app": 1,
     "rop": 0.43,
-    "tl": null
+    "tl": 50
    }
   },
   {
@@ -162,7 +167,8 @@
     "tri": 0,
     "ef": -3,
     "pm": -62,
-    "per": 6
+    "per": 6,
+    "tce": 0
    },
    "frase": "Sumando minutos y experiencia en cada juego.",
    "stats": {
@@ -172,7 +178,7 @@
     "rpp": 1.5,
     "app": 0,
     "rop": 0,
-    "tl": null
+    "tl": 25
    }
   },
   {
@@ -189,7 +195,8 @@
     "tri": 0,
     "ef": 18,
     "pm": -83,
-    "per": 6
+    "per": 6,
+    "tce": 30.77
    },
    "frase": "3.83 rebotes por juego en menos de 21 minutos.",
    "stats": {
@@ -219,7 +226,8 @@
     "tri": 0,
     "ef": -12,
     "pm": -119,
-    "per": 6
+    "per": 6,
+    "tce": 7.69
    },
    "frase": "7 asistencias y 7 robadas: juega para el equipo.",
    "stats": {
@@ -229,7 +237,7 @@
     "rpp": 2,
     "app": 1.17,
     "rop": 1.17,
-    "tl": null
+    "tl": 25
    }
   },
   {
@@ -246,7 +254,8 @@
     "tri": 0,
     "ef": 5,
     "pm": -81,
-    "per": 6
+    "per": 6,
+    "tce": 50
    },
    "frase": "9 puntos en 6 juegos con solo 12 minutos de media.",
    "stats": {
@@ -256,7 +265,7 @@
     "rpp": 1.17,
     "app": 0.17,
     "rop": 0,
-    "tl": null
+    "tl": 100
    }
   },
   {
@@ -273,7 +282,8 @@
     "tri": 2,
     "ef": -27,
     "pm": -83,
-    "per": 5
+    "per": 5,
+    "tce": 14.29
    },
    "frase": "9 robadas en 5 juegos y 2 triples.",
    "stats": {
@@ -283,7 +293,7 @@
     "rpp": 2.8,
     "app": 0.2,
     "rop": 1.8,
-    "tl": null
+    "tl": 0
    }
   }
  ],

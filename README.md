@@ -43,6 +43,7 @@ Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el c
 3. Subir `?v=` en `index.html` de los archivos cambiados y escribir aquí el cambio.
 
 ## Cambios
+- 29/11/2026: 14M, tiros libres (TL%) y tiros de campo (TI%) de la pestaña «Estadísticas de tiros» de FESABAL. Sin intentos de tiro libre queda «—».
 - 29/11/2026: foto de acción de Lizandro Maravilla (#1, 14M).
 - Versión inicial a partir del diseño de Capitalinas (recolorado), con el logo del equipo como ícono.
 - Varios equipos: selector, datos por equipo y MVP por equipo; se agregó Fusalmo 14M.
