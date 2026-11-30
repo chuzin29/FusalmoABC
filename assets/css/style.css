@@ -652,3 +652,5 @@ html .card.card .txt, html .card.card .txt > * { transform: none !important; tra
 .gx-p { position: relative; } .gx-rank { font-weight: 800; font-size: .82rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; }
 .gx-1 .gx-rank { background: hsl(var(--primary)); border-color: transparent; color: hsl(var(--primary-foreground)); }
 @media (min-width: 860px) { .gx-row { align-items: end; } .gx-row .gx-1 { order: 2; } .gx-row .gx-p:nth-child(2) { order: 1; } .gx-row .gx-p:nth-child(3) { order: 3; } .gx-1 .mvp-card { width: 270px; } .gx-row::before { top: 190px; } }
+@media (min-width: 860px) { .gx-row .gx-1 { max-width: 360px; } .gx-row .gx-p { max-width: 270px; } .gx-row .gx-p .mvp-card { width: 205px; } .gx-row .gx-1 .mvp-card { width: 330px; } .gx-1 .mvp-name { font-size: clamp(2.4rem, 4vw, 3.4rem); } .gx-1 .mvp-stats b { font-size: 1.9rem; } .gx-1 .mvp-ef b { font-size: 1.7rem; } .gx-row::before { top: 250px; } }
+@media (max-width: 859px) { .gx-1 .mvp-card { width: min(78vw, 320px); } .gx-1 .mvp-name { font-size: clamp(2.2rem, 10vw, 3.2rem); } }
