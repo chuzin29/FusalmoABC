@@ -64,3 +64,4 @@ Los derechos están descritos en `LICENSE`.
 
 - Duos: ahora incluye tapones y "mejor duo por categoria" (anotacion, rebotes, pase, defensa). Fusalmo usa jugadores/jugadoras segun el equipo.
 - Rediseño aplicado: portada tipo baraja, cartas raras para las MVP, rail de secciones, entrada más rápida y puesto del equipo en las historias.
+- Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
