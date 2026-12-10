@@ -3,12 +3,14 @@
 Página regalo para las jugadoras de Fusalmo (Liga de Desarrollo FESABAL, Clausura 2026). Mismo diseño y dinámica que Capitalinas y Salvadoreñas, con colores azul marino.
 
 ## Estado
-- Página con varios equipos: elegir equipo en el inicio (`?e=16f`, `?e=14m`). Cada equipo tiene su archivo de datos en `assets/js/datos/<id>.js`; `assets/js/equipos.js` elige cuál mostrar.
+- Página con varios equipos: elegir equipo en el inicio (`?e=16f`, `?e=14m`, `?e=21m`). Cada equipo tiene su archivo de datos en `assets/js/datos/<id>.js`; `assets/js/equipos.js` elige cuál mostrar.
 - Fusalmo 16F (U16 Femenino): 11 jugadoras, juego 7 de FESABAL. MVP: Génesis Campos #33 (juego 6 vs Capitalinas, Ef 7).
 - Fusalmo 14M (U14 Masculino): 10 jugadores. MVP: Mathías Rivas #21 (último juego vs Santa Tecla IMDELS 14M, 23-55, Ef 2; solo jugaron 5, según el box score). El número de juego (7) es una suposición: confirmar.
+- Fusalmo 21M (U21 Masculino, FESABAL Sub-21 Clausura 2026): 13 jugadores. Solo se cargó el box score del 4 dic 2026 (San Salvador B.C. 60-40 Fusalmo), así que cada uno tiene pj 1 y sus números son de ese juego. MVP: Matteo Choto #8 (Ef 19). Sin datos de juego (sin número): Carlos Andino, Esaú Pleitez, Gabriel Prado, Jairo Viera, Lester Martínez.
 - La sección «MVP de la semana» muestra el MVP más reciente de cada equipo y permite cambiar de equipo.
 
 ## Pendiente
+- **21M:** falta la tabla de estadísticas de temporada (el archivo enviado solo traía la lista de jugadores y asistencias), los box scores de los otros 4 juegos (Fusalmo lleva 5 jugados, 2 ganados), los números de camiseta de los 5 sin dato, fotos y confirmar colores.
 - **Fotos que faltan: todas.** 16F: Greidys Canales (#2), Alice Martínez (#5), Meli Guzmán (#12), Ileana Zavala (#15), Karina Escobar (#17), Daniela Peña (#4), Nicole Arias (#6), Emery López (#8), Karen Cuéllar (#9), Génesis Campos (#33), María Velis (#11). 14M: Matías López (#2), Kenneth Oviedo (#4), Mathías Rivas (#21), Axel Méndez (#30), Guillermo Pineda (#0), Iván Mejía (#11), Andrés Valladares (#12), Marcos Cruz (#14) y Lucas Pineda (#23). Mientras tanto salen sus iniciales.
 - **Colores:** basados en el uniforme (azul marino y platinado), no en el naranja del logo; confirmar con el cliente cuando haya fotos con uniforme.
 - **Compartir en historias:** probar en celulares reales con Instagram instalado (Android e iPhone); en iPhone puede no aparecer «Historias» directo.
