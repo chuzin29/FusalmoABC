@@ -13,6 +13,12 @@
   function url(j) { return location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#perfil-" + key(j); }
   var DISP = "'Barlow Condensed','Arial Narrow',Impact,sans-serif", UI = "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
   function ultimoMvp(j) { var S = (window.SEMANAS || []).filter(function (s) { return j.numero != null && s.mvp === j.numero; }), s = S.length ? S[S.length - 1] : null; return s ? { juego: s.juego, rival: s.rival, marcador: s.marcador, linea: s.linea, n: 1 } : null; }
+  /* Línea de datos para la historia: mejor puesto en el equipo */
+  function infoJ(j) {
+    var c = [["ppp", "en puntos"], ["rpp", "en rebotes"], ["app", "en asistencias"], ["rop", "en robos"]], best = null;
+    c.forEach(function (q) { var v = j.stats[q[0]]; if (!v) return; var r = 1 + J.filter(function (z) { return (z.stats[q[0]] || 0) > v; }).length; if (r <= 3 && (!best || r < best.r)) best = { r: r, t: q[1] }; });
+    return best ? (best.r === 1 ? "Líder " : best.r + ".ª ") + best.t + " del equipo" : "";
+  }
   async function dibujar(j, esMvp) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
@@ -60,7 +66,7 @@
       c.fillStyle = ON(); c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
     /* pie */
     c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
-    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
+    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : infoJ(j) || (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
     c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, Y + CH + 240 + o); c.lineTo(W / 2, Y + CH + 272 + o); c.lineTo(W / 2 + 34, Y + CH + 240 + o); c.stroke(); }); c.globalAlpha = 1;
     return cv;
   }
