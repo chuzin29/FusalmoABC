@@ -19,7 +19,21 @@
     c.forEach(function (q) { var v = j.stats[q[0]]; if (!v) return; var r = 1 + J.filter(function (z) { return (z.stats[q[0]] || 0) > v; }).length; if (r <= 3 && (!best || r < best.r)) best = { r: r, t: q[1] }; });
     return best ? (best.r === 1 ? "Líder " : best.r + ".ª ") + best.t + " del equipo" : "";
   }
-  async function dibujar(j, esMvp) {
+  /* Degradado cromado: plata para apellidos y números; en los colores del equipo para el número */
+  function cromo(c, y0, y1, plata) {
+    var g = c.createLinearGradient(0, y0, 0, y1);
+    if (plata || EQ.platino) { [[0, "#ffffff"], [.3, "#e6ecf0"], [.47, "#aab5bc"], [.53, "#6f7b83"], [.7, "#d4dce1"], [1, "#f6f8fa"]].forEach(function (t) { g.addColorStop(t[0], t[1]); }); }
+    else { [[0, 34], [.22, 16], [.45, 0], [.52, -26], [.64, -8], [.84, 18], [1, 36]].forEach(function (t) { g.addColorStop(t[0], hsl("--accent", 1, t[1])); }); }
+    return g;
+  }
+  /* MVP de la temporada (datos que publica temporada.js) */
+  function datosTemp(j) {
+    var T = window.TEMPORADA; if (!T || !T.P) return null;
+    var k = T.P.findIndex(function (p) { return p.j === j; }); if (k < 0) return null;
+    var p = T.P[k];
+    return { n: k + 1, score: p.score, badge: k === 0 ? "MVP DE LA TEMPORADA" : "TOP " + (k + 1) + " DE LA TEMPORADA", sub: "Nota de impacto " + p.score + " / 100" + (p.motivos && p.motivos[0] ? "\n" + p.motivos[0] : "") };
+  }
+  async function dibujar(j, esMvp, temp) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
     var full = j.modo === "foto", ph = await img(full ? j.accion : (j.accion || j.foto)), logo = await img("assets/logo.png");
@@ -29,7 +43,7 @@
     var r = c.createRadialGradient(W * .8, 330, 10, W * .8, 330, 760); r.addColorStop(0, hsl("--primary", .6)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
     /* distintivo MVP */
     var mvp = esMvp ? ultimoMvp(j) : null;
-    var X = 100, Y = mvp ? 330 : 270, CW = 880, CH = 1180;
+    var X = 100, Y = (mvp || temp) ? 330 : 270, CW = 880, CH = 1180;
     /* tarjeta */
     c.save(); c.shadowColor = hsl("--accent", .55); c.shadowBlur = 110; rr(c, X, Y, CW, CH, 62); c.fillStyle = hsl("--primary", 1, -40); c.fill(); c.restore();
     c.save(); rr(c, X, Y, CW, CH, 62); c.clip();
@@ -49,11 +63,11 @@
     c.font = "600 26px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "4px"; c.fillStyle = hsl("--accent", 1, 12); c.fillText((EQ.corta || "").toUpperCase(), X + CW - 46, Y + 136); if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
     /* nombre y número */
     c.textAlign = "left"; var by = Y + CH - 470;
-    if (num) { c.font = "italic 900 300px " + DISP; var ng = c.createLinearGradient(0, by - 250, 0, by); if (EQ.platino) { ng.addColorStop(0, "#ffffff"); ng.addColorStop(.42, "#dddee8"); ng.addColorStop(.55, "#8c989e"); ng.addColorStop(1, "#eeeef5"); } else { ng.addColorStop(0, hsl("--accent", 1, 16)); ng.addColorStop(1, hsl("--accent", 1, -10)); } c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
+    if (num) { c.font = "italic 900 300px " + DISP; var ng = cromo(c, by - 250, by); c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
     if (j.rol) { c.font = "800 30px " + UI; var rw = c.measureText(j.rol.toUpperCase()).width + 44, rx = X + CW - 52 - rw; rr(c, rx, by - 86, rw, 54, 27); c.fillStyle = hsl("--accent", 1, -4); c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(j.rol.toUpperCase(), rx + rw / 2, by - 48); c.textAlign = "left"; }
     c.fillStyle = "#fff"; c.font = "italic 600 90px Georgia,'Times New Roman',serif"; c.fillText(j.nombre, X + 52, by + 104);
     var fz = 176; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 104 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; }
-    c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.fillText(ap, X + 52, by + 104 + fz * .86); c.restore();
+    var yb = by + 104 + fz * .86; c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "rgba(0,0,0,.45)"; c.strokeText(ap, X + 52, yb); c.fillStyle = cromo(c, yb - fz * .78, yb, true); c.fillText(ap, X + 52, yb); c.restore();
     /* estadísticas */
     var st = mvp ? [["pts", "PTS"], ["reb", "REB"], ["ast", "AST"], ["rec", "ROB"], ["ef", "EF"]] : [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 104 - 4 * 14) / 5, sy = Y + CH - 156;
     st.forEach(function (q, i) {
@@ -62,12 +76,12 @@
       c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
     /* MVP */
-    if (mvp) { var tx = (mvp.n > 2 ? "TRIPLETE GALÁCTICO" : mvp.n > 1 ? "DUPLA GALÁCTICA" : "MVP") + " · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
+    if (mvp || temp) { var tx = temp ? temp.badge : ((mvp.n > 2 ? "TRIPLETE GALÁCTICO" : mvp.n > 1 ? "DUPLA GALÁCTICA" : "MVP") + " · JUEGO " + mvp.juego); c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
       c.fillStyle = ON(); c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
     /* pie */
     c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
-    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : infoJ(j) || (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
-    c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, Y + CH + 240 + o); c.lineTo(W / 2, Y + CH + 272 + o); c.lineTo(W / 2 + 34, Y + CH + 240 + o); c.stroke(); }); c.globalAlpha = 1;
+    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; var sub = temp ? temp.sub : mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : infoJ(j) || (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), ls = sub.split("\n"); ls.forEach(function (t, k) { c.fillText(t, W / 2, Y + CH + 192 + k * 46); }); var dy = (ls.length - 1) * 46;
+    c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, Y + CH + 240 + dy + o); c.lineTo(W / 2, Y + CH + 272 + dy + o); c.lineTo(W / 2 + 34, Y + CH + 240 + dy + o); c.stroke(); }); c.globalAlpha = 1;
     return cv;
   }
   var btn = document.createElement("button"); btn.className = "pf-btn"; btn.id = "pfStory"; btn.type = "button"; btn.setAttribute("aria-label", "Compartir en historias"); btn.title = "Compartir en historias";
@@ -89,26 +103,33 @@
   });
   function guia(link) { document.getElementById("hgUrl").value = link; document.getElementById("hgCopy").textContent = "Copiar"; hg.hidden = false; }
   var hs = document.createElement("div"); hs.className = "hg"; hs.hidden = true; hs.setAttribute("role", "dialog"); hs.setAttribute("aria-modal", "true"); hs.setAttribute("aria-label", "Elegir tarjeta");
-  hs.innerHTML = '<div class="hg-box"><h3>¿Qué tarjeta quieres compartir?</h3><div style="display:grid;gap:10px"><button class="hg-ok" id="hsMvp" type="button"></button><button class="hg-ok" id="hsNorm" type="button" style="opacity:.85">Tarjeta normal con estadísticas</button></div></div>';
+  hs.innerHTML = '<div class="hg-box"><h3>¿Qué tarjeta quieres compartir?</h3><div style="display:grid;gap:10px"><button class="hg-ok" id="hsMvp" type="button"></button><button class="hg-ok" id="hsTemp" type="button"></button><button class="hg-ok" id="hsNorm" type="button" style="opacity:.85">Tarjeta normal con estadísticas</button></div></div>';
   document.body.appendChild(hs);
   hs.addEventListener("click", function (e) { if (e.target === hs) hs.hidden = true; });
   addEventListener("keydown", function (e) { if (e.key === "Escape") hs.hidden = true; });
   var busy = false;
   btn.addEventListener("click", function () {
     var j = actual(), m = j && ultimoMvp(j); if (!j || busy) return;
-    if (!m) return compartir(j, false);
-    document.getElementById("hsMvp").textContent = (m.n > 2 ? "Triplete galáctico" : m.n > 1 ? "Dupla galáctica" : "MVP") + " del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
+    var tp = datosTemp(j);
+    if (!m && !tp) return compartir(j, false);
+    var mb = document.getElementById("hsMvp"); mb.hidden = !m;
+    if (m) mb.textContent = (m.n > 2 ? "Triplete galáctico" : m.n > 1 ? "Dupla galáctica" : "MVP") + " del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
     hs.hidden = false;
-    document.getElementById("hsMvp").onclick = function () { hs.hidden = true; compartir(j, true); };
+    mb.onclick = function () { hs.hidden = true; compartir(j, true); };
+    var tb = document.getElementById("hsTemp"); tb.hidden = !tp; if (tp) { tb.textContent = tp.badge.charAt(0) + tp.badge.slice(1).toLowerCase() + " (" + tp.score + "/100)"; tb.onclick = function () { hs.hidden = true; compartir(j, false, tp); }; }
     document.getElementById("hsNorm").onclick = function () { hs.hidden = true; compartir(j, false); };
   });
-  async function compartir(j, esMvp) {
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".tp-share")) return;
+    var T = window.TEMPORADA, j = T && T.P && T.P[0] && T.P[0].j, tp = j && datosTemp(j); if (tp) compartir(j, false, tp);
+  });
+  async function compartir(j, esMvp, temp) {
     var t = document.getElementById("pfToast"); if (busy) return; busy = true;
     var say = function (m) { if (!t) return; t.textContent = m; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 3200); };
     try {
       var link = url(j); try { if (navigator.clipboard) navigator.clipboard.writeText(link); } catch (e) {}
-      var cv = await dibujar(j, esMvp), blob = await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
-      var name = "tarjeta-" + ((esMvp ? "mvp-" : "") + j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png", file = new File([blob], name, { type: "image/png" });
+      var cv = await dibujar(j, esMvp, temp), blob = await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
+      var name = "tarjeta-" + ((temp ? "temporada-" : esMvp ? "mvp-" : "") + j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png", file = new File([blob], name, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); guia(link); }
       else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); guia(link); }
     } catch (e) { if (e && e.name !== "AbortError") say("No se pudo crear la imagen"); }
