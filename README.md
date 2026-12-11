@@ -67,3 +67,4 @@ Los derechos están descritos en `LICENSE`.
 - Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
 - MVP de la temporada rediseñada: nota de impacto (eficiencia, aporte al equipo y reconocimientos), razones, barras de aporte y juego a juego.
 - Compartir como MVP de la temporada (botón en la sección y opción al compartir tarjeta) e imágenes para historias con números y apellidos cromados.
+- Nuevos: comparador frente a frente (gráfica de radar) y logros en el perfil de cada jugador.
